@@ -1,5 +1,5 @@
 import { useFilterMoves } from "../hooks/useFilterMoves.tsx";
-import { Action } from "../types.ts";
+import { ActionType } from "../moves.ts";
 
 export function ListOfMoves(){
     const { filterMoves: moves, date, changeDate } = useFilterMoves()
@@ -47,7 +47,7 @@ export function ListOfMoves(){
                         </thead>
                         <tbody>
                             {moves.map((move, index) => {
-                                const isEntry = move.actionType === Action.ENTRY;
+                                const isEntry = move.actionType === ActionType.ENTRY;
 
                                 return (
                                     <tr
