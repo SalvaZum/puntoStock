@@ -1,8 +1,12 @@
+import { useLocation, useNavigate } from "react-router-dom";
 import { useLoginAnimations } from "../animations/useLoginAnimations.tsx";
 import { loginWithEmail } from "../firebase.tsx";
 
 export function useFormLogin(){
     const { shake } = useLoginAnimations()
+
+    const navigate = useNavigate()
+    const from = useLocation().state?.from?.pathname || "/dashboard";
     // iniciar sesion
     const handleSubmit = async (event: React.SubmitEvent) => {
         event.preventDefault();
@@ -16,6 +20,7 @@ export function useFormLogin(){
         }
         try {
             await loginWithEmail(email.trim(), password)
+            navigate(from, { replace: true });
         }
         catch(err) {
             shake()

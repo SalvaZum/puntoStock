@@ -1,10 +1,11 @@
 import { useId, useState } from "react"
 import { IconLoad, IconCart } from "../assets/svg.tsx"
 import { useProductActions } from "../hooks/productActions.tsx"
+import { ActionType } from "../moves.ts"
 
 export function ProductForm(){
     const { handleSubmit } = useProductActions()
-    const [action, setAction] = useState('ENTRY')
+    const [action, setAction] = useState<string>(ActionType.ENTRY)
     
     const handleSelector = (value: string)=>{ setAction(value) }
     // input id's
@@ -15,17 +16,17 @@ export function ProductForm(){
     const fifthInput = useId()
 
     return (
-        <section className="flex my-5">
-            <form className="w-full box-border max-w-full mx-3" onSubmit={(event)=>handleSubmit(event, action)}>
+        <section className="flex my-2">
+            <form className="w-full box-border max-w-full" onSubmit={(event)=>handleSubmit(event, action)}>
                 <div className="grid grid-cols-2 gap-4 my-2">
-                    <div onClick={()=>handleSelector('ENTRY')} className={`${action === 'ENTRY' && 'border-2 border-green-500'} bg-white p-4 rounded-2xl `}>
+                    <div onClick={()=>handleSelector(ActionType.ENTRY)} className={`${action === ActionType.ENTRY && 'border-2 border-green-500'} bg-white p-4 rounded-2xl `}>
                         <div className="rounded-lg bg-green-200 p-3 w-fit">
                             <IconLoad />
                         </div>
                         <p className="text-2xl font-semibold my-2">Entrada de producto</p>
                         <p className="text-sm text-gray-600">Cargá un producto nuevo.</p>
                     </div>
-                    <div onClick={()=>handleSelector('SELL')} className={`${action === 'SELL' && 'border-2 border-blue-500'} bg-white p-4 rounded-2xl `}>
+                    <div onClick={()=>handleSelector(ActionType.SELL)} className={`${action === ActionType.SELL && 'border-2 border-blue-500'} bg-white p-4 rounded-2xl `}>
                         <div className="rounded-lg bg-blue-200 p-3 w-fit">
                             <IconCart />
                         </div>
@@ -36,17 +37,16 @@ export function ProductForm(){
 
                 <div className="w-full flex flex-col bg-white border border-gray-300 rounded-2xl p-3 gap-4">
                     <div className=" flex justify-between">
-                        { action !== 'QUERY' ? 
-                            <div className='flex flex-col'>
-                                <label className="text-sm font-semibold" htmlFor={firstInput}>Nombre:</label>
-                                <input className="border border-gray-300 rounded-2xl p-2" required type="text" name="name" id={firstInput} placeholder="ex: lapicera" />
-                            </div>
-                        : ''}
+                        <div className='flex flex-col'>
+                            <label className="text-sm font-semibold" htmlFor={firstInput}>Nombre:</label>
+                            <input className="border border-gray-300 rounded-2xl p-2" required type="text" name="name" id={firstInput} placeholder="ex: lapicera" />
+                        </div>
+                        
                         <div className='flex flex-col'>
                             <label className="text-sm font-semibold" htmlFor={secondInput}>Codigo de barra:</label>
                             <input className="border border-gray-300 rounded-2xl p-2" required type="text" name="code" id={secondInput} placeholder="ex: 0123456789" />
                         </div>
-                        { action === 'ENTRY' && (
+                        { action === ActionType.ENTRY && (
                             <>
                                 <div className='flex flex-col'>
                                     <label className="text-sm font-semibold" htmlFor={thirdInput}>Precio:</label>
@@ -58,7 +58,7 @@ export function ProductForm(){
                                 </div>
                             </>
                         )}
-                        { action === 'SELL' && (
+                        { action === ActionType.SELL && (
                             <div className='flex flex-col'>
                                 <label className="text-sm font-semibold" htmlFor={fifthInput}>Cantidad a vender:</label>
                                 <input className="border border-gray-300 rounded-2xl p-2" type="number" name="quantity" id={fifthInput} defaultValue={1} min={1} placeholder="ex: 10, 20, 30..." />
@@ -67,9 +67,9 @@ export function ProductForm(){
                     </div>
                     <button 
                         type="submit"
-                        className={`text-center text-white py-2 rounded-2xl ${action === 'ENTRY' ? 'bg-blue-600' : 'bg-red-600'}`}
+                        className={`text-center text-white py-2 rounded-2xl ${action === ActionType.ENTRY ? 'bg-blue-600' : 'bg-red-600'}`}
                     > 
-                        {action === 'ENTRY' ? 'Guardar producto' : action === 'SELL' ? 'Vender producto' : 'Consultar producto'}
+                        {action === ActionType.ENTRY ? 'Guardar producto' : 'Vender producto'}
                     </button>
                 </div>
             </form>

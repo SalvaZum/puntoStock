@@ -5,7 +5,7 @@ export interface Product {
     code: Code;
     price: number;
     stock: number;
-    quantity?: number
+    quantity?: number;
 }
 
 export type ActionTypeMove = 'ENTRY' | 'SELL'
@@ -14,5 +14,6 @@ export interface Move {
     nameProduct: string,
     codeProduct: string,
     actionType: ActionTypeMove,
-    quantity?: number
+    quantity?: number;
+    date?: number
 } 

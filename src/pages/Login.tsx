@@ -2,7 +2,7 @@ import { useId } from "react";
 import { useLoginAnimations } from "../animations/useLoginAnimations.tsx";
 import { useFormLogin } from "../services/useFormLogin.tsx";
 
-export function Login(){
+export default function Login(){
     const { scope } = useLoginAnimations();
     const { handleSubmit } = useFormLogin()
     // input id's

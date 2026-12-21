@@ -7,7 +7,7 @@ export function ListProducts(){
 
     return (
     <>
-        <section className="flex flex-col gap-4 p-5 m-3 bg-white border border-gray-300 rounded-2xl">
+        <section className="flex flex-col gap-4 p-5 my-2 bg-white border border-gray-300 rounded-2xl">
             <div className="flex justify-between">
                 <div className="text-sm text-gray-700">
                     <p className="text-xl font-bold">Tu stock</p>

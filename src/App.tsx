@@ -1,15 +1,32 @@
-import { Login } from './pages/Login.tsx'
-import { Dashboard } from './pages/Dashboard.tsx'
-import { ProtectedRoute } from './components/ProtectedRoute.tsx'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { useAuth } from './firebase.tsx'
+import { lazy, Suspense } from 'react'
 import './App.css'
+import { Home } from './pages/Home.tsx'
+import { MovesPage } from './pages/MovesPage.tsx'
 
+const LazyLogin = lazy(() => import('./pages/Login.tsx'))
+const LazyDashboard = lazy(() => import('./pages/Dashboard.tsx'))
 
 function App() {
+  const { user, loading } = useAuth()
+
+  if (loading) return null;
   return(
     <>
-      <ProtectedRoute fallback={<Login />}>
-        <Dashboard />
-      </ProtectedRoute>
+      <BrowserRouter>
+        <Suspense>
+          <Routes>
+            <Route path='/' element={<LazyLogin />} />
+            
+            <Route path='/dashboard' element={ user ? <LazyDashboard /> : <Navigate to='/' replace /> }>
+              <Route index element={<Home />} />
+              <Route path='moves' element={<MovesPage />} />
+            </Route>
+          
+          </Routes>
+        </Suspense>
+      </BrowserRouter>
     </>
   )
 }
