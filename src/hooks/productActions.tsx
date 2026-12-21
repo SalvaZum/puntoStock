@@ -51,25 +51,26 @@ export function useProductActions(){
         dispatch(subStock(code))
     }
     // entry, sell or query of product
-    const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>)=>{
+    const handleSubmit = (event:React.SubmitEvent<HTMLFormElement>, action: string)=>{
         event.preventDefault();
-        const newForm = new FormData(event.target)
         
+        const newForm = new FormData(event.target)
         const infoProduct = formatFormData({ newForm })
-        const action = newForm.get('typeAction')
         // the product already exists?
-        const productFound = listOfProducts.find((product)=>product.code === infoProduct.code)
+        const productFound = listOfProducts.find((product)=> product.code === infoProduct.code && product.name === infoProduct.name)
         
         switch(action){
             case 'ENTRY':{
-                if (productFound) return alert('Ya existe un producto con el mismo codigo')
+                if (productFound) return alert('Ya existe un producto con el mismo codigo o nombre')
                 dispatch(addProduct(infoProduct))
                 
                 addNewMove({ Move: sendNewMove({ infoProduct, action: 'ENTRY' }) })
                 break
             }
             case 'SELL': {
-                if (!productFound || productFound.stock <= 0) return alert('Ningun producto concuerda con el codigo, o esta sin stock.')
+                if (!productFound || productFound.stock <= 0) return alert('Ningun producto concuerda con el codigo, o el nombre, o esta sin stock.')
+                const quantity = infoProduct.quantity ?? 0
+                if (quantity <= 0 || productFound.stock - quantity < 0) return alert('La cantidad ingresada no es valida o supera el stock disponible.')
                 dispatch(sellProduct(infoProduct))
 
                 addNewMove({ Move: sendNewMove({ infoProduct, action: 'SELL' }) })

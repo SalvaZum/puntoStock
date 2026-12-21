@@ -1,43 +1,39 @@
 import { useId } from "react";
-import { loginWithEmail } from "../firebase.tsx";
+import { useLoginAnimations } from "../animations/useLoginAnimations.tsx";
+import { useFormLogin } from "../services/useFormLogin.tsx";
 
 export function Login(){
+    const { scope } = useLoginAnimations();
+    const { handleSubmit } = useFormLogin()
+    // input id's
     const firstId = useId()
     const secondId = useId()
-    // iniciar sesion
-    const handleSubmit = async (event: React.SubmitEvent) => {
-        event.preventDefault();
-
-        const newForm = new FormData(event.target)
-        const email = newForm.get('email')
-        const password = newForm.get('password')
-        if (typeof email !== 'string' || typeof password !== 'string') return
-        if (!email || !password) return
-
-        try {
-            await loginWithEmail(email.trim(), password)
-        }
-        catch(err) {
-            console.error(err)
-        }
-    }
 
     return (
         <>
-            <main className="flex justify-center">
-                <form onSubmit={handleSubmit} className='m-5 p-5 flex flex-col gap-5 max-w-1/2 items-center bg-slate-200'>
-                    <div className='flex gap-4'>
-                    <label htmlFor={firstId}>Email</label>
-                    <input required name='email' type="text" id={firstId} placeholder='ex@gmail.com' />
+            <main ref={scope} className="h-screen flex">
+                <section className="w-1/2 h-full flex flex-col items-center justify-center bg-indigo-950 saturate-40 ">
+                    <div className="w-10/12">
+                        <h1 className="text-blue-400 font-semibold tracking-wide">Punto Stock</h1>
+                        <h2 className="text-white text-5xl font-semibold my-2">Tu negocio, en orden <span className="block">y a la vista</span></h2>
+                        <p className="text-gray-400">Cargá mercadería, registrá ventas y sabé cuánta plata hay en caja, en efectivo y en digital, sin papeles ni planillas.</p>
                     </div>
+                </section>
+                <section className="w-1/2 h-full flex flex-col items-center justify-center bg-gray-100">
+                    <h3 className="font-semibold text-3xl tracking-wider">Iniciar sesión</h3>
+                    <form onSubmit={handleSubmit} className='m-5 p-5 w-2/3'>
+                        <div className='flex flex-col gap-2 my-3'>
+                            <label className="text-sm font-semibold" htmlFor={firstId}>Email</label>
+                            <input className="border border-gray-400 rounded-2xl bg-white p-2" required name='email' type="text" id={firstId} placeholder='ex@gmail.com' />
+                        </div>
 
-                    <div className='flex gap-4'>
-                    <label htmlFor={secondId}>Password</label>
-                    <input required name='password' type="password" id={secondId} placeholder='mypassword' />
-                    </div>
-
-                    <button type="submit">Iniciar sesion</button>
-                </form>
+                        <div className='flex flex-col gap-2 my-3'>
+                            <label className="text-sm font-semibold" htmlFor={secondId}>Password</label>
+                            <input className="border border-gray-400 rounded-2xl bg-white p-2" required name='password' type="password" id={secondId} placeholder='mypassword' />
+                        </div>
+                        <button type="submit" className="bg-blue-600 rounded-2xl p-3 my-2 text-white font-semibold w-full">Iniciar ➔</button>
+                    </form>
+                </section>
             </main>
         </>
     )
