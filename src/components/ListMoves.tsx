@@ -1,31 +1,42 @@
 import { useFilterMoves } from "../hooks/useFilterMoves.tsx";
+import { usePagination } from "../hooks/usePagination.tsx";
 import { ActionType } from "../moves.ts";
+import type { Move } from "../types";
+
+function useMovesAnalitycs({ filterMoves }:{ filterMoves: Move[] }){
+    const totalMoney = filterMoves.reduce((acumulador, item)=>{
+        const value = item.priceProduct ?? 0
+        return acumulador + value
+    }, 0)
+    
+    return { totalMoney }
+}
 
 export function ListOfMoves(){
-    const { filterMoves: moves, date, changeDate } = useFilterMoves()
-    
+    const { filterMoves, date, changeDate } = useFilterMoves()
+    const { objectArraySliced: moves, isFirst, isLast, setCurrentPage } = usePagination<Move>({ objectArray: filterMoves })
+    const { totalMoney } = useMovesAnalitycs({ filterMoves })
+
     return (
         <>
+            <section className="grid grid-cols-3 my-3">
+                <div className="flex flex-col p-5 bg-green-50 border-2 border-green-500 rounded-2xl">
+                    <p className="font-bold text-xl font-mono">Total del día</p>
+                    <p className="text-lg text-green-800 font-semibold tracking-widest">${totalMoney}</p>
+                </div>
+            </section>
+
             <section className="flex flex-col gap-4 p-5 bg-white border border-gray-300 rounded-2xl">
-                <div className="flex justify-between">
+                <div className="flex justify-between items-center">
                     <div>
                         <p className="text-xl font-bold">Lista de movimientos</p>
                         <p className="text-sm text-gray-600">{moves.length} movimientos</p>
                     </div>
-                    <select onChange={changeDate} value={date} name="month" id="monthSelector" className="w-80 px-2 border border-gray-400 rounded-2xl">
-                        <option value={1}>Enero</option>
-                        <option value={2}>Febrero</option>
-                        <option value={3}>Marzo</option>
-                        <option value={4}>Abril</option>
-                        <option value={5}>Mayo</option>
-                        <option value={6}>Junio</option>
-                        <option value={7}>Julio</option>
-                        <option value={8}>Agosto</option>
-                        <option value={9}>Septiembre</option>
-                        <option value={10}>Octubre</option>
-                        <option value={11}>Noviembre</option>
-                        <option value={12}>Diciembre</option>
-                    </select>
+                    <div>
+                        <button className={`${isFirst ? 'opacity-50' : ''} bg-blue-600 rounded-2xl text-white px-2 mx-1`} disabled={isFirst}  type="button" onClick={()=>setCurrentPage(prev=>prev-1)}>Atras</button>
+                        <button className={`${isLast ? 'opacity-50' : ''} bg-blue-600 rounded-2xl text-white px-2 mx-1`} disabled={isLast}  type="button" onClick={()=>setCurrentPage(prev=>prev+1)}>Adelante</button>
+                    </div>
+                    <input type="date" name="dateInput" id="dateInput" onChange={changeDate} value={date} />
                 </div>
                 {moves.length === 0 ? (
                     <p>No hay movimientos aun, este mes.</p>

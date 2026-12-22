@@ -1,3 +1,5 @@
+import { ActionType } from "./moves";
+
 export type Code = string
 
 export interface Product {
@@ -8,12 +10,11 @@ export interface Product {
     quantity?: number;
 }
 
-export type ActionTypeMove = 'ENTRY' | 'SELL'
-
 export interface Move {
     nameProduct: string,
-    codeProduct: string,
-    actionType: ActionTypeMove,
+    codeProduct: Code,
+    priceProduct: number,
+    actionType: ActionType,
     quantity?: number;
-    date?: number
+    date?: string
 } 

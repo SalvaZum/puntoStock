@@ -6,7 +6,7 @@ import { ActionType } from "../moves.ts"
 export function ProductForm(){
     const { handleSubmit } = useProductActions()
     const [action, setAction] = useState<string>(ActionType.ENTRY)
-    
+
     const handleSelector = (value: string)=>{ setAction(value) }
     // input id's
     const firstInput = useId()
@@ -44,7 +44,7 @@ export function ProductForm(){
                         
                         <div className='flex flex-col'>
                             <label className="text-sm font-semibold" htmlFor={secondInput}>Codigo de barra:</label>
-                            <input className="border border-gray-300 rounded-2xl p-2" required type="text" name="code" id={secondInput} placeholder="ex: 0123456789" />
+                            <input className="border border-gray-300 rounded-2xl p-2" required={ action === ActionType.ENTRY ? false : true } type="text" name="code" id={secondInput} placeholder="ex: 0123456789" />
                         </div>
                         { action === ActionType.ENTRY && (
                             <>
