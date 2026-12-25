@@ -1,5 +1,5 @@
-import { useProductActions } from "../hooks/productActions.tsx";
-import { useFiltersProduct } from "../hooks/filterProducts.tsx";
+import { useProductActions } from "../hooks/useProductActions.tsx";
+import { useFiltersProduct } from "../hooks/useFilterProducts";
 import { usePagination } from "../hooks/usePagination.tsx";
 import type { Product } from "../types";
 

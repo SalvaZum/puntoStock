@@ -1,16 +1,7 @@
+import { useMovesAnalitycs } from "../hooks/useAnalitycs.ts";
 import { useFilterMoves } from "../hooks/useFilterMoves.tsx";
 import { usePagination } from "../hooks/usePagination.tsx";
-import { ActionType } from "../moves.ts";
-import type { Move } from "../types";
-
-function useMovesAnalitycs({ filterMoves }:{ filterMoves: Move[] }){
-    const totalMoney = filterMoves.reduce((acumulador, item)=>{
-        const value = item.priceProduct ?? 0
-        return acumulador + value
-    }, 0)
-    
-    return { totalMoney }
-}
+import { type Move, ActionType } from "../types";
 
 export function ListOfMoves(){
     const { filterMoves, date, changeDate } = useFilterMoves()
@@ -43,8 +34,9 @@ export function ListOfMoves(){
                 ) : (
                     <table className="w-full table-fixed">
                         <colgroup>
-                            <col className="w-[35%]" />
                             <col className="w-[25%]" />
+                            <col className="w-[25%]" />
+                            <col className="w-[20%]" />
                             <col className="w-[20%]" />
                             <col className="w-[20%]" />
                         </colgroup>
@@ -53,6 +45,7 @@ export function ListOfMoves(){
                                 <th className="text-gray-500 font-medium">Nombre</th>
                                 <th className="text-gray-500 font-medium">Código</th>
                                 <th className="text-gray-500 font-medium">Cantidad</th>
+                                <th className="text-gray-500 font-medium">Tipo de pagó</th>
                                 <th className="text-gray-500 font-medium">Acción</th>
                             </tr>
                         </thead>
@@ -68,6 +61,14 @@ export function ListOfMoves(){
                                         <td className="truncate px-2">{move.nameProduct}</td>
                                         <td className="truncate px-2">{move.codeProduct}</td>
                                         <td className="tabular-nums">{move.quantity}</td>
+                                        <td className="tabular-nums">
+                                            {
+                                                move.method && 
+                                                <span className={`rounded-2xl px-3 py-0.5 ${move.method === 'efectivo' ? 'bg-green-300 text-green-950' : 'bg-blue-300 text-blue-950'}`}>
+                                                    {move.method}
+                                                </span>
+                                            }
+                                        </td>
                                         <td>
                                             <span
                                                 className={`inline-block rounded-2xl px-2.5 py-0.5 text-sm font-medium text-white ${

@@ -1,19 +1,10 @@
 import { useState } from "react";
-import { useRecordActions } from "../hooks/recordActions.tsx";
-
-export function getFormatedDate(){
-    const fecha = new Date();
-
-    const dd = String(fecha.getDate()).padStart(2, '0');
-    const mm = String(fecha.getMonth() + 1).padStart(2, '0');
-    const yyyy = fecha.getFullYear();
-    
-    return yyyy+'-'+mm+'-'+dd
-}
+import { useRecordActions } from "./useRecordActions.tsx";
+import { formatDate } from "../utils/formatDate.ts";
 
 export function useFilterMoves(){
     const { listOfMoves } = useRecordActions()
-    const today = getFormatedDate()
+    const today = formatDate()
 
     const [date, setDate] = useState<string>(today)
 

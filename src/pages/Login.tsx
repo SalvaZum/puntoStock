@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { useLoginAnimations } from "../animations/useLoginAnimations.tsx";
 import { useFormLogin } from "../services/useFormLogin.tsx";
+import { Footer } from "../components/Footer.tsx";
 
 export default function Login(){
     const { scope } = useLoginAnimations();
@@ -35,6 +36,8 @@ export default function Login(){
                     </form>
                 </section>
             </main>
+
+            <Footer />
         </>
     )
 }
