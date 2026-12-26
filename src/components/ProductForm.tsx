@@ -47,6 +47,7 @@ export function ProductForm(){
                             <div className='flex flex-col'>
                                 <label className="text-sm font-semibold" htmlFor={secondInput}>Codigo de barra:</label>
                                 <input className="border border-gray-300 rounded-2xl p-2" required={ isEntry ? false : true } type="text" name="code" id={secondInput} placeholder="ex: 0123456789" />
+                                <p className="text-sm text-slate-800 m-1">Si lo deja vacio, se genera automaticamente</p>
                             </div>
                             { isEntry && (
                                 <>

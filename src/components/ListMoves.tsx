@@ -1,10 +1,12 @@
 import { useMovesAnalitycs } from "../hooks/useAnalitycs.ts";
 import { useFilterMoves } from "../hooks/useFilterMoves.tsx";
 import { usePagination } from "../hooks/usePagination.tsx";
+import { useRecordActions } from "../hooks/useRecordActions.tsx";
 import { type Move, ActionType, moveLabels } from "../types";
 
 export function ListOfMoves(){
-    const { filterMoves, date, changeDate } = useFilterMoves()
+    const { listOfMoves } = useRecordActions()
+    const { filterMoves, date, changeDate, changeCategory } = useFilterMoves({ listOfMoves })
     const { objectArraySliced: moves, isFirst, isLast, setCurrentPage } = usePagination<Move>({ objectArray: filterMoves })
     const { totalMoney, totalEfectivo, totalTranferencia } = useMovesAnalitycs({ filterMoves })
 
@@ -29,12 +31,18 @@ export function ListOfMoves(){
                 <div className="flex justify-between items-center">
                     <div>
                         <p className="text-xl font-bold">Lista de movimientos</p>
-                        <p className="text-sm text-gray-600">{moves.length} movimientos</p>
+                        <p className="text-sm text-gray-600">{listOfMoves.length} movimientos</p>
                     </div>
                     <div>
                         <button className={`${isFirst ? 'opacity-50' : ''} bg-blue-600 rounded-2xl text-white px-2 mx-1`} disabled={isFirst}  type="button" onClick={()=>setCurrentPage(prev=>prev-1)}>Atras</button>
                         <button className={`${isLast ? 'opacity-50' : ''} bg-blue-600 rounded-2xl text-white px-2 mx-1`} disabled={isLast}  type="button" onClick={()=>setCurrentPage(prev=>prev+1)}>Adelante</button>
                     </div>
+                    <select onChange={changeCategory} className="w-30 px-2 border border-gray-400 rounded-2xl" name="category" id="category">
+                        <option value="">Todos</option>
+                        <option value="ENTRY">Entrada</option>
+                        <option value="SELL">Venta</option>
+                        <option value="DELETE">Eliminado</option>
+                    </select>
                     <input type="date" name="dateInput" id="dateInput" onChange={changeDate} value={date} />
                 </div>
                 {moves.length === 0 ? (
