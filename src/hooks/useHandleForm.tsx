@@ -41,7 +41,7 @@ export function useHandleForm(){
         setCart(newCart)
     }
     // 
-    const saleCart = ()=>{
+    const saleCart = async ()=>{
         if (cart.length === 0 ) return alert('No hay productos agregados')
 
         for (const item of cart){    
@@ -51,7 +51,7 @@ export function useHandleForm(){
         } 
 
         for (const item of cart){
-            handleSellProduct(item)
+            await handleSellProduct(item)
         }
         setCart([])
     }

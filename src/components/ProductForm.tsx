@@ -68,7 +68,7 @@ export function ProductForm(){
                                     </div>
                                     <div className='flex flex-col'>
                                         <label className="text-sm font-semibold" htmlFor={fifthInput}>Metodo de pago:</label>
-                                        <select defaultValue={''} className="border border-gray-300 rounded-2xl p-2" name="method" id="method">
+                                        <select required defaultValue={''} className="border border-gray-300 rounded-2xl p-2" name="method" id="method">
                                             <option value="">Seleciona el metodo de pago</option>
                                             <option value="efectivo">Efectivo</option>
                                             <option value="transferencia">Transferencia</option>
@@ -91,7 +91,7 @@ export function ProductForm(){
                             {cart.length === 0 && <p>No hay productos aun</p>}
                             {cart.map((product)=>(
                                 <div key={product.code} className="text-center pb-2 border-b border-slate-300">
-                                    <p>Nombre: {product.name} - Precio: {product.price} - Cantidad: {product.quantity} <button onClick={()=>deleteFromCart(product.code)}>Delete</button></p>
+                                    <p>Nombre: {product.name} - Precio: {product.price} - Cantidad: {product.quantity} <button type="button" onClick={()=>deleteFromCart(product.code)}>Delete</button></p>
                                 </div>
                             ))}
                         </div>

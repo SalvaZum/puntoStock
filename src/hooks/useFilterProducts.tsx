@@ -11,7 +11,7 @@ export function useFiltersProduct({ listOfProducts } : { listOfProducts: Product
     }
 
     const filteredProducts = useMemo(()=>{
-        return listOfProducts.filter((product) => product.name.toLocaleLowerCase().includes(input.toLocaleLowerCase()))
+        return listOfProducts.filter((product) => product.name.toLocaleLowerCase().includes(input.toLocaleLowerCase()) || product.code.includes(input))
     }, [input, listOfProducts])
 
     const sortedProduct = useMemo(()=>{

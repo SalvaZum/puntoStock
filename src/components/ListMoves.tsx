@@ -6,14 +6,22 @@ import { type Move, ActionType } from "../types";
 export function ListOfMoves(){
     const { filterMoves, date, changeDate } = useFilterMoves()
     const { objectArraySliced: moves, isFirst, isLast, setCurrentPage } = usePagination<Move>({ objectArray: filterMoves })
-    const { totalMoney } = useMovesAnalitycs({ filterMoves })
+    const { totalMoney, totalEfectivo, totalTranferencia } = useMovesAnalitycs({ filterMoves })
 
     return (
         <>
-            <section className="grid grid-cols-3 my-3">
+            <section className="grid grid-cols-3 my-3 gap-5">
                 <div className="flex flex-col p-5 bg-green-50 border-2 border-green-500 rounded-2xl">
                     <p className="font-bold text-xl font-mono">Total del día</p>
                     <p className="text-lg text-green-800 font-semibold tracking-widest">${totalMoney}</p>
+                </div>
+                <div className="flex flex-col p-5 bg-green-50 border-2 border-blue-500 rounded-2xl">
+                    <p className="font-bold text-xl font-mono">Total del día <span className="text-sm block">en efectivo</span></p>
+                    <p className="text-lg text-blue-800 font-semibold tracking-widest">${totalMoney}</p>
+                </div>
+                <div className="flex flex-col p-5 bg-green-50 border-2 border-indigo-500 rounded-2xl">
+                    <p className="font-bold text-xl font-mono">Total del día <span className="text-sm block">en transferencia</span></p>
+                    <p className="text-lg text-indigo-800 font-semibold tracking-widest">${totalMoney}</p>
                 </div>
             </section>
 
