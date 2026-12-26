@@ -1,7 +1,14 @@
 export const ActionType = {
   ENTRY: "ENTRY",
   SELL: "SELL",
+  DELETE: "DELETE",
 } as const;
+
+export const moveLabels = {
+  [ActionType.ENTRY]: "Entrada",
+  [ActionType.SELL]: "Venta",
+  [ActionType.DELETE]: "Eliminado",
+};
 
 export type ActionType = (typeof ActionType)[keyof typeof ActionType];
 

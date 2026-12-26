@@ -22,6 +22,7 @@ export function useHandleForm(){
         switch(action){
             case ActionType.ENTRY :{
                 if (productFound) return toast.error('Algun producto tiene el mismo nombre o codigo...')
+                if (infoProduct.code.length > 10) return toast.error('El codigo del producto no puede superar los 10 digitos.')
                     
                 await handleAddProduct(infoProduct)
                 break
@@ -29,7 +30,7 @@ export function useHandleForm(){
             case ActionType.SELL : {
                 if (!productFound)  return toast.error('El producto no existe');
                 if (productFound.stock <= 0) return toast.error('Stock insuficiente')
-                    
+
                 const productSell = {...productFound, quantity: infoProduct.quantity, method: infoProduct.method}
                 setCart(prev => [...prev, productSell])
                 break

@@ -1,7 +1,7 @@
 import { useMovesAnalitycs } from "../hooks/useAnalitycs.ts";
 import { useFilterMoves } from "../hooks/useFilterMoves.tsx";
 import { usePagination } from "../hooks/usePagination.tsx";
-import { type Move, ActionType } from "../types";
+import { type Move, ActionType, moveLabels } from "../types";
 
 export function ListOfMoves(){
     const { filterMoves, date, changeDate } = useFilterMoves()
@@ -83,7 +83,7 @@ export function ListOfMoves(){
                                                     isEntry ? "bg-blue-600" : "bg-red-600"
                                                 }`}
                                             >
-                                                {isEntry ? "Entrada" : "Venta"}
+                                                {moveLabels[move.actionType]}
                                             </span>
                                         </td>
                                     </tr>

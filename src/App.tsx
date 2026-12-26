@@ -15,7 +15,7 @@ function App() {
   if (isLoading) return null;
   return(
     <>
-      <Toaster richColors position='bottom-right' />
+      <Toaster richColors expand position='bottom-right' />
       <BrowserRouter>
         <Suspense>
           <Routes>

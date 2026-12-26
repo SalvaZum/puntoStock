@@ -41,9 +41,13 @@ export function useProductActions(){
 
         const response = confirm('¿Seguro quieres eliminar el producto?')
         if (!response) return
+
+        const productFound = listOfProducts.find((product) => product.code === code)
+        if (!productFound)  return toast.error('El producto no existe');
         
         await deleteUserProduct(code, user?.uid)
         dispatch(deleteProduct(code))
+        addNewMove({ Move: formatMove({ infoProduct: productFound, action: ActionType.DELETE, date: formatDate() })})
     }
     const handleSumStock = async (code: Code)=>{
         if (!user) throw new Error("Usuario no autenticado");
