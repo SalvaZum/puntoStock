@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import { useAuth } from './firebase.tsx'
+import { useAuth } from './firebase.ts'
 import { lazy, Suspense } from 'react'
 import './App.css'
 import { Home } from './pages/Home.tsx'

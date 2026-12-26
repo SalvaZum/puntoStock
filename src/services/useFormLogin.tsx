@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { useLoginAnimations } from "../animations/useLoginAnimations.tsx";
-import { loginWithEmail } from "../firebase.tsx";
+import { loginWithEmail } from "../firebase.ts";
 
 export function useFormLogin(){
     const { shake } = useLoginAnimations()
