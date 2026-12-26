@@ -7,3 +7,14 @@ export function IconCart() {
 export function IconLoad() {
   return (<svg className="text-green-600" xmlns={"http://www.w3.org/2000/svg"} width={"1.7em"} height={"1.7em"} viewBox={"0 0 24 24"} aria-hidden={"true"} focusable={"false"}><title /><path d={"M3,12.3v7a2,2,0,0,0,2,2H19a2,2,0,0,0,2-2v-7"} fill={"none"} stroke='currentColor' strokeLinecap={"round"} strokeLinejoin={"round"} strokeWidth={"2"} /><polyline data-name={"Right"} fill={"none"} points={"7.9 12.3 12 16.3 16.1 12.3"} stroke='currentColor' strokeLinecap={"round"} strokeLinejoin={"round"} strokeWidth={"2"} /><line fill={"none"} stroke='currentColor' strokeLinecap={"round"} strokeLinejoin={"round"} strokeWidth={"2"} x1={"12"} x2={"12"} y1={"2.7"} y2={"14.2"} /></svg>);
 }
+export function IconDelete(){
+    return(
+    <svg xmlns="http://w3.org" className="text-white" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Tacho de basura">
+        <path d="M3 6h18" />
+        <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+        <path d="M10 11v6" />
+        <path d="M14 11v6" />
+    </svg>
+    )
+}

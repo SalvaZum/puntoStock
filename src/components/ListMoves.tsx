@@ -17,11 +17,11 @@ export function ListOfMoves(){
                 </div>
                 <div className="flex flex-col p-5 bg-green-50 border-2 border-blue-500 rounded-2xl">
                     <p className="font-bold text-xl font-mono">Total del día <span className="text-sm block">en efectivo</span></p>
-                    <p className="text-lg text-blue-800 font-semibold tracking-widest">${totalMoney}</p>
+                    <p className="text-lg text-blue-800 font-semibold tracking-widest">${totalEfectivo}</p>
                 </div>
                 <div className="flex flex-col p-5 bg-green-50 border-2 border-indigo-500 rounded-2xl">
                     <p className="font-bold text-xl font-mono">Total del día <span className="text-sm block">en transferencia</span></p>
-                    <p className="text-lg text-indigo-800 font-semibold tracking-widest">${totalMoney}</p>
+                    <p className="text-lg text-indigo-800 font-semibold tracking-widest">${totalTranferencia}</p>
                 </div>
             </section>
 

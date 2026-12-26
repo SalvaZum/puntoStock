@@ -5,6 +5,9 @@ const recordSlice = createSlice({
     name: 'records',
     initialState: [] as Move[],
     reducers: {
+        addMovesFromBD: (_state, action: PayloadAction<Move[]>) => {
+                    return action.payload
+        },
         addMove: (state, action: PayloadAction<Move>)=>{
             state.push(action.payload) 
         }
@@ -13,4 +16,4 @@ const recordSlice = createSlice({
 
 export default recordSlice.reducer
 
-export const { addMove } = recordSlice.actions
+export const { addMove, addMovesFromBD } = recordSlice.actions

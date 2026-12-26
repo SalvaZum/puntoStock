@@ -1,10 +1,10 @@
 import { useId } from "react"
-import { IconLoad, IconCart } from "../assets/svg.tsx"
+import { IconLoad, IconCart, IconDelete } from "../assets/svg.tsx"
 import { useHandleForm } from "../hooks/useHandleForm.tsx"
 import { ActionType } from "../types.ts"
 
 export function ProductForm(){
-    const { handleSubmit, action, setAction, cart, saleCart, deleteFromCart } = useHandleForm()
+    const { handleSubmit, action, setAction, cart, saleCart, deleteFromCart, total } = useHandleForm()
 
     const isEntry = action === ActionType.ENTRY
     const handleSelector = (value: string)=>{ setAction(value) }
@@ -87,14 +87,24 @@ export function ProductForm(){
                     </div>
 
                     {!isEntry && (
-                        <div className='w-1/2 flex flex-col bg-white border border-gray-300 rounded-2xl p-3 gap-4'>
-                            {cart.length === 0 && <p>No hay productos aun</p>}
-                            {cart.map((product)=>(
-                                <div key={product.code} className="text-center pb-2 border-b border-slate-300">
-                                    <p>Nombre: {product.name} - Precio: {product.price} - Cantidad: {product.quantity} <button type="button" onClick={()=>deleteFromCart(product.code)}>Delete</button></p>
-                                </div>
-                            ))}
-                        </div>
+                        <>
+                            <div className='w-1/2 flex flex-col bg-white border border-gray-300 rounded-2xl p-3 gap-4'>
+                                {cart.length === 0 && <p>No hay productos aun</p>}
+                                {cart.map((product)=>(
+                                    <div key={product.code} className="text-center pb-2 border-b border-slate-300">
+                                        <p className="flex items-center justify-around">{product.name} · ${product.price} · {product.quantity} unidad/es 
+                                            <button 
+                                                type="button" className="bg-red-600 rounded-xl p-2" 
+                                                onClick={()=>deleteFromCart(product.code, product.quantity ?? 0 * product.price)}
+                                            >
+                                                <IconDelete />
+                                            </button>
+                                        </p>
+                                    </div>
+                                ))}
+                                <p className="mt-auto text-center font-semibold text-lg bg-slate-300 rounded-xl tracking-wider">Total a cobrar: ${total}</p>
+                            </div>
+                        </>
                     )}
                 </div>
             </form>

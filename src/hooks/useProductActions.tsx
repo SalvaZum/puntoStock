@@ -1,4 +1,5 @@
-import { addUserProduct, adjustUserProductStock, deleteUserProduct, getUserProducts, useAuth } from "../firebase.ts";
+import { useAuth } from "../services/firebase.ts";
+import { addUserProduct, adjustUserProductStock, deleteUserProduct, getUserProducts } from "../services/productsDB.ts"
 import { useAppDispatch, useAppSelector } from "../store";
 import { addProduct, addProductsFromBD, deleteProduct, sellProduct, subStock, sumStock } from "../store/productsSlice.ts"
 import { ActionType, type Code, type Product } from '../types.ts';

@@ -1,4 +1,4 @@
-import { logout } from "../firebase.ts"
+import { logout } from "../services/firebase.ts"
 import { NavLink } from "react-router-dom"
 
 export function NavBar(){
