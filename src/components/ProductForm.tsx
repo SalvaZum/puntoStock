@@ -95,7 +95,7 @@ export function ProductForm(){
                                         <p className="flex items-center justify-around">{product.name} · ${product.price} · {product.quantity} unidad/es 
                                             <button 
                                                 type="button" className="bg-red-600 rounded-xl p-2" 
-                                                onClick={()=>deleteFromCart(product.code, product.quantity ?? 0 * product.price)}
+                                                onClick={()=>deleteFromCart(product.code)}
                                             >
                                                 <IconDelete />
                                             </button>

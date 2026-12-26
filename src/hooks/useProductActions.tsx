@@ -7,6 +7,7 @@ import { useEffect } from "react";
 import { formatDate } from "../utils/formatDate.ts";
 import { formatMove } from "../utils/formatMove.ts";
 import { useRecordActions } from "./useRecordActions.tsx";
+import { toast } from "sonner";
 
 export function useGetProducts(){
     const { user } = useAuth()
@@ -54,7 +55,8 @@ export function useProductActions(){
         if (!user) throw new Error("Usuario no autenticado");
 
         const productFound = listOfProducts.find((product) => product.code === code)
-        if (!productFound || productFound.stock <= 0) return alert('Producto sin stock.')
+        if (!productFound)  return toast.error('El producto no existe');
+        if (productFound.stock <= 0) return toast.error('Stock insuficiente')
 
         await adjustUserProductStock(user?.uid, code, -1)
         dispatch(subStock(code))
@@ -63,7 +65,7 @@ export function useProductActions(){
         if (!user) throw new Error("Usuario no autenticado");
 
         const productFound = listOfProducts.find((pro) => pro.code === product.code || pro.name === product.name)
-        if (productFound) return alert('El producto ya existe')
+        if (productFound) return toast.error('Algun producto tiene el mismo nombre o codigo...')
 
         await addUserProduct(product, user.uid) 
         dispatch(addProduct(product))
@@ -74,7 +76,10 @@ export function useProductActions(){
 
         const productFound = listOfProducts.find((pro)=> pro.code === product.code || pro.name === product.name)
         const quantity = product.quantity ?? 0
-        if (!productFound || productFound.stock <= 0 || quantity < 0) return alert('Producto sin stock.')
+
+        if (!productFound)  return toast.error('El producto no existe');
+        if (productFound.stock <= 0) return toast.error('Stock insuficiente')
+        if (quantity <= 0) return toast.error('No puede vender una cantidad menor a cero.')
         
         await adjustUserProductStock(user.uid, product.code, -quantity)
         dispatch(sellProduct(product))

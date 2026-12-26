@@ -4,8 +4,8 @@ import { useFormLogin } from "../services/useFormLogin.tsx";
 import { Footer } from "../components/Footer.tsx";
 
 export default function Login(){
-    const { scope } = useLoginAnimations();
-    const { handleSubmit } = useFormLogin()
+    const { scope, shake } = useLoginAnimations();
+    const { handleSubmit } = useFormLogin({ shake })
     // input id's
     const firstId = useId()
     const secondId = useId()

@@ -1,19 +1,21 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { useAuth } from './services/firebase.ts'
 import { lazy, Suspense } from 'react'
-import './App.css'
+import { Toaster } from 'sonner'
 import { Home } from './pages/Home.tsx'
 import { MovesPage } from './pages/MovesPage.tsx'
+import './App.css'
 
 const LazyLogin = lazy(() => import('./pages/Login.tsx'))
 const LazyDashboard = lazy(() => import('./pages/Dashboard.tsx'))
 
 function App() {
-  const { user, loading } = useAuth()
+  const { user, isLoading } = useAuth()
 
-  if (loading) return null;
+  if (isLoading) return null;
   return(
     <>
+      <Toaster richColors position='bottom-right' />
       <BrowserRouter>
         <Suspense>
           <Routes>

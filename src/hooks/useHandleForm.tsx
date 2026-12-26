@@ -1,14 +1,14 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { type Code, ActionType } from "../types";
 import { useProductActions } from "./useProductActions";
 import { formatFormData } from "../utils/formatFormData.ts";
+import { toast } from "sonner";
 
 export function useHandleForm(){
     const { listOfProducts, handleAddProduct, handleSellProduct } = useProductActions()
 
     const [action, setAction] = useState<string>(ActionType.ENTRY)
     const [cart, setCart] = useState<typeof listOfProducts>([])
-    const [total, setTotal] = useState<number>(0)
      
     // entry, sell or query of product
     const handleSubmit = async (event:React.SubmitEvent<HTMLFormElement>, action: string)=>{
@@ -21,16 +21,16 @@ export function useHandleForm(){
         
         switch(action){
             case ActionType.ENTRY :{
-                if (productFound) return alert('Ya existe un producto con el mismo codigo o nombre')
+                if (productFound) return toast.error('Algun producto tiene el mismo nombre o codigo...')
                     
                 await handleAddProduct(infoProduct)
                 break
             }
             case ActionType.SELL : {
-                if (!productFound || productFound.stock <= 0) return alert('Ningun producto concuerda con el codigo, o el nombre, o esta sin stock.')
-
+                if (!productFound)  return toast.error('El producto no existe');
+                if (productFound.stock <= 0) return toast.error('Stock insuficiente')
+                    
                 const productSell = {...productFound, quantity: infoProduct.quantity, method: infoProduct.method}
-                setTotal(prev => prev + productFound.price * (infoProduct.quantity ?? 0))
                 setCart(prev => [...prev, productSell])
                 break
             }
@@ -38,15 +38,12 @@ export function useHandleForm(){
 
         event.target.reset()
     }
-    const deleteFromCart = (code: Code, price: number)=>{
+    const deleteFromCart = (code: Code)=>{
         const newCart = cart.filter(item => item.code !== code)
-        const newTotal = total - price
-        
         setCart(newCart)
-        setTotal(newTotal)
     }
     const saleCart = async ()=>{
-        if (cart.length === 0 ) return alert('No hay productos agregados')
+        if (cart.length === 0 ) return toast.error('No hay productos agregados...')
 
         // 1. Acumular cantidad pedida por producto
         const requestedByCode = new Map<string, number>();
@@ -55,15 +52,15 @@ export function useHandleForm(){
             const quantity = item.quantity ?? 0;
             const productFound = listOfProducts.find((product) => product.code === item.code && product.name === item.name);
 
-            if (!productFound || quantity <= 0) {
-            return alert("La cantidad ingresada no es valida o supera el stock disponible.");
-            }
+            if (!productFound)  return toast.error('El producto no existe');
+            if (productFound.stock <= 0) return toast.error('Stock insuficiente')
+            if (quantity <= 0) return toast.error('No puede vender una cantidad menor a cero.')
 
             const totalRequested = (requestedByCode.get(item.code) ?? 0) + quantity;
-            if (totalRequested > productFound.stock) {
-            return alert("La cantidad ingresada no es valida o supera el stock disponible.");
-            }
-            requestedByCode.set(item.code, totalRequested);
+            
+            if (totalRequested > productFound.stock) return toast.error("La cantidad ingresada no es valida o supera el stock disponible.")
+            
+                requestedByCode.set(item.code, totalRequested);
         }
         // 2. Ejecutar ventas
         for (const item of cart){
@@ -71,6 +68,11 @@ export function useHandleForm(){
         }
         setCart([])
     }
+    
+    const total = useMemo(()=>{
+        return cart.reduce((acum, product) => acum + product.price * (product.quantity ?? 0), 0)
+    }, [cart])
+    
 
     return { handleSubmit, action, setAction, cart, saleCart, deleteFromCart, total }
 } 

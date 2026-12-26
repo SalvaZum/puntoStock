@@ -3,6 +3,8 @@ import { collection, doc, setDoc, runTransaction, deleteDoc, getDoc, getDocs, on
 import type { Product } from "../types";
 import { auth, db } from "./firebase";
 
+import { toast } from "sonner";
+
 export function getUserProductsCollection(uid?: string) {
   const userId = uid ?? auth.currentUser?.uid;
   if (!userId) {
@@ -23,6 +25,7 @@ export async function addUserProduct(product: Product, uid?: string) {
     ...product,
     updatedAt: new Date().toISOString(),
   });
+  toast.success('Producto agregado con exito!')
 }
 
 export async function adjustUserProductStock(
@@ -50,11 +53,13 @@ export async function adjustUserProductStock(
       updatedAt: new Date().toISOString(),
     });
   });
+  toast.success('Producto actualizado con exito!')
 }
 
 export async function deleteUserProduct(code: string, uid?: string) {
   const ref = getUserProductDocRef(code, uid);
   await deleteDoc(ref);
+  toast.success('Producto eliminado con exito!')
 }
 
 export async function getUserProductByCode(

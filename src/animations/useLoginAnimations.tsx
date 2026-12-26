@@ -220,7 +220,7 @@ export function useLoginAnimations() {
     gsap.fromTo(
       form.querySelectorAll("input"),
       { borderColor: "#ef4444" },
-      { borderColor: "#9ca3af", duration: 1.2, delay: 0.4 }
+      { borderColor: "#9ca3af", duration: 1.2, delay: 0.4, overwrite: true }
     );
   };
 
