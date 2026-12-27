@@ -1,4 +1,4 @@
-import { useMovesAnalitycs } from "../hooks/useAnalitycs.ts";
+import { useMovesAnalitycs } from "../hooks/useMovesAnalitycs.ts";
 import { useFilterMoves } from "../hooks/useFilterMoves.tsx";
 import { usePagination } from "../hooks/usePagination.tsx";
 import { useProductActions } from "../hooks/useProductActions.tsx";
@@ -8,9 +8,9 @@ import { type Move, ActionType, moveLabels } from "../types";
 export function ListOfMoves(){
     const { listOfMoves } = useRecordActions()
     const { copyCode } = useProductActions()
-    const { filterMoves, date, changeDate, changeCategory } = useFilterMoves({ listOfMoves })
-    const { objectArraySliced: moves, isFirst, isLast, setCurrentPage } = usePagination<Move>({ objectArray: filterMoves })
-    const { totalMoney, totalEfectivo, totalTranferencia } = useMovesAnalitycs({ filterMoves })
+    const { date, changeDate, changeCategory, sortedMoves, setSort } = useFilterMoves({ listOfMoves })
+    const { objectArraySliced: moves, isFirst, isLast, setCurrentPage } = usePagination<Move>({ objectArray: sortedMoves })
+    const { totalMoney, totalEfectivo, totalTranferencia } = useMovesAnalitycs({ moves: sortedMoves })
 
     return (
         <>
@@ -35,7 +35,7 @@ export function ListOfMoves(){
                 <div className="flex flex-col md:flex-row gap-3 md:gap-5 justify-between md:items-center">
                     <div>
                         <p className="text-xl font-bold">Lista de movimientos</p>
-                        <p className="text-gray-600">{filterMoves.length} movimientos</p>
+                        <p className="text-gray-600">{sortedMoves.length} movimientos</p>
                     </div>
 
                     <div className="flex items-center gap-2">
@@ -147,21 +147,11 @@ export function ListOfMoves(){
                         <table className="w-full table-fixed border-collapse">
                             <thead>
                             <tr className="bg-gray-50 border-b border-gray-200">
-                                <th className="w-[28%] text-gray-500 font-medium py-2.5 px-2">
-                                Nombre
-                                </th>
-                                <th className="w-[22%] text-gray-500 font-medium py-2.5 px-2">
-                                Código
-                                </th>
-                                <th className="w-[14%] text-gray-500 font-medium py-2.5 px-2">
-                                Cantidad
-                                </th>
-                                <th className="w-[18%] text-gray-500 font-medium py-2.5 px-2">
-                                Tipo de pago
-                                </th>
-                                <th className="w-[18%] text-gray-500 font-medium py-2.5 px-2">
-                                Acción
-                                </th>
+                                <th onClick={()=>setSort('NAME')} className="w-[28%] text-gray-500 cursor-pointer font-medium py-2.5 px-2"> Nombre  </th>
+                                <th onClick={()=>setSort('CODE')} className="w-[22%] text-gray-500 cursor-pointer font-medium py-2.5 px-2"> Código  </th>
+                                <th onClick={()=>setSort('QUANTITY')} className="w-[14%] text-gray-500 cursor-pointer font-medium py-2.5 px-2"> Cantidad  </th>
+                                <th className="w-[18%] text-gray-500 font-medium py-2.5 px-2"> Tipo de pago  </th>
+                                <th className="w-[18%] text-gray-500 font-medium py-2.5 px-2"> Acción  </th>
                             </tr>
                             </thead>
                             <tbody>
@@ -183,7 +173,7 @@ export function ListOfMoves(){
                                         {move.nameProduct}
                                     </td>
                                     <td
-                                        className="py-2.5 px-2 text-center font-mono truncate underline decoration-dotted"
+                                        className="py-2.5 px-2 text-center font-mono truncate underline decoration-dotted cursor-pointer"
                                         title={move.codeProduct}
                                         onClick={copyCode(move.codeProduct)}
                                     >

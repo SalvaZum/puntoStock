@@ -1,7 +1,7 @@
 import { ActionType, type Move } from "../types"
 
-export function useMovesAnalitycs({ filterMoves }:{ filterMoves: Move[] }){
-    const totalMoney = filterMoves.reduce((acumulador, item)=>{
+export function useMovesAnalitycs({ moves }:{ moves: Move[] }){
+    const totalMoney = moves.reduce((acumulador, item)=>{
         if (item.actionType === ActionType.ENTRY) return acumulador
 
         const value = item.priceProduct ?? 0
@@ -9,7 +9,7 @@ export function useMovesAnalitycs({ filterMoves }:{ filterMoves: Move[] }){
         return acumulador + value * quantity
     }, 0)
 
-    const totalEfectivo = filterMoves.reduce((acumulador, item)=>{
+    const totalEfectivo = moves.reduce((acumulador, item)=>{
         if (item.actionType === ActionType.ENTRY) return acumulador
 
         if (item.method === 'efectivo'){
@@ -20,7 +20,7 @@ export function useMovesAnalitycs({ filterMoves }:{ filterMoves: Move[] }){
         return acumulador
     }, 0)
 
-    const totalTranferencia = filterMoves.reduce((acumulador, item)=>{
+    const totalTranferencia = moves.reduce((acumulador, item)=>{
         if (item.actionType === ActionType.ENTRY) return acumulador
 
         if (item.method === 'transferencia'){

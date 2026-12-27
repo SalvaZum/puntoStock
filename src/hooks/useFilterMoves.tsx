@@ -7,6 +7,7 @@ export function useFilterMoves({ listOfMoves }:{ listOfMoves: Move[] }){
 
     const [date, setDate] = useState<string>(today)
     const [category, setCategory] = useState<string>('')
+    const [sort, setSort] = useState<string>('')
 
     const changeDate = (event: React.ChangeEvent<HTMLInputElement>)=>{
         const valueInput = event.target.value
@@ -20,5 +21,13 @@ export function useFilterMoves({ listOfMoves }:{ listOfMoves: Move[] }){
         return listOfMoves.filter(move => move.date === date && (category === '' || move.actionType === category))
     }, [category, date, listOfMoves])
 
-    return  { filterMoves, date, changeDate, changeCategory }
+    const sortedMoves = useMemo(()=>{
+        if (sort === 'CODE') return filterMoves.toSorted((a, b)=> a.codeProduct.localeCompare(b.codeProduct))
+        if (sort === 'QUANTITY') return filterMoves.toSorted((a, b)=> (a.quantity ?? 0) - (b.quantity ?? 0))
+        if (sort === 'NAME') return filterMoves.toSorted((a, b)=> a.nameProduct.toLocaleLowerCase().localeCompare(b.nameProduct.toLocaleLowerCase()))
+        
+        return filterMoves
+    }, [sort, filterMoves])
+
+    return  { filterMoves, date, changeDate, changeCategory, sortedMoves, setSort }
 }

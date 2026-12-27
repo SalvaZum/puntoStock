@@ -57,7 +57,7 @@ export function ListProducts(){
                     return (
                         <article
                             key={item.code}
-                            className={`rounded-xl border p-3.5 flex flex-col gap-2.5 ${
+                            className={`rounded-xl border p-3.5 flex flex-col gap-2.5 cursor-pointer ${
                                 isLowStock
                                 ? "border-red-300 bg-red-100/80 text-red-900"
                                 : "border-gray-200 bg-gray-50/60"
