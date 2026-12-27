@@ -36,13 +36,15 @@ export function ProductForm(){
                     </div>
                 </div>
 
-                <div className='flex flex-col'>
+                <div className='flex flex-col md:flex-row'>
                     <div className={`w-full flex flex-col bg-white border border-gray-300 rounded-2xl p-3 gap-4`}>
                         <div className={`flex justify-between gap-4 flex-col ${isEntry ? 'md:flex-row' : '' }`}>
-                            <div className='flex flex-col'>
-                                <label className="text-sm font-semibold" htmlFor={firstInput}>Nombre:</label>
-                                <input className="border border-gray-300 rounded-2xl p-2" required type="text" name="name" id={firstInput} placeholder="ex: lapicera" />
-                            </div>
+                            { isEntry && (
+                                <div className='flex flex-col'>
+                                    <label className="text-sm font-semibold" htmlFor={firstInput}>Nombre:</label>
+                                    <input required={isEntry ? true : false} className="border border-gray-300 rounded-2xl p-2" type="text" name="name" id={firstInput} placeholder="ex: lapicera" />
+                                </div>
+                            ) }
                             
                             <div className='flex flex-col'>
                                 <label className="text-sm font-semibold" htmlFor={secondInput}>Codigo de barra:</label>
@@ -93,7 +95,7 @@ export function ProductForm(){
                                 {cart.length === 0 && <p className="text-center mt-10">No hay productos aun</p>}
                                 {cart.map((product)=>(
                                     <div key={product.code} className="text-center pb-2 border-b border-slate-300">
-                                        <p className="flex items-center justify-around">{product.name} · ${product.price} · {product.quantity} unidad/es 
+                                        <p className="flex items-center justify-around">{product.name} · ${product.price} · {product.quantity} unidad/es · {product.method} 
                                             <button 
                                                 type="button" className="bg-red-600 rounded-xl p-2" 
                                                 onClick={()=>deleteFromCart(product.code)}

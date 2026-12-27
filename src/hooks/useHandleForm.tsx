@@ -17,7 +17,7 @@ export function useHandleForm(){
         const newForm = new FormData(event.target)
         const infoProduct = formatFormData({ newForm })
         // the product already exists?
-        const productFound = listOfProducts.find((product)=> product.code === infoProduct.code  && product.name === infoProduct.name)
+        const productFound = listOfProducts.find((product)=> product.code === infoProduct.code)
         
         switch(action){
             case ActionType.ENTRY :{
@@ -51,7 +51,7 @@ export function useHandleForm(){
 
         for (const item of cart) {
             const quantity = item.quantity ?? 0;
-            const productFound = listOfProducts.find((product) => product.code === item.code && product.name === item.name);
+            const productFound = listOfProducts.find((product) => product.code === item.code);
 
             if (!productFound)  return toast.error('El producto no existe');
             if (productFound.stock <= 0) return toast.error('Stock insuficiente')
