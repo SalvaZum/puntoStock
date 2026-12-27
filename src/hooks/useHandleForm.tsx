@@ -22,7 +22,7 @@ export function useHandleForm(){
         switch(action){
             case ActionType.ENTRY :{
                 if (productFound) return toast.error('Algun producto tiene el mismo nombre o codigo...')
-                if (infoProduct.code.length > 10) return toast.error('El codigo del producto no puede superar los 10 digitos.')
+                if (infoProduct.code.length > 13) return toast.error('El codigo del producto no puede superar los 13 digitos.')
                     
                 await handleAddProduct(infoProduct)
                 break

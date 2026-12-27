@@ -12,15 +12,15 @@ export default function Login(){
 
     return (
         <>
-            <main ref={scope} className="h-screen flex">
-                <section className="w-1/2 h-full flex flex-col items-center justify-center bg-indigo-950 saturate-40 ">
+            <main ref={scope} className="h-screen flex flex-col md:flex-row">
+                <section className="md:w-1/2 w-full h-full flex flex-col items-center justify-center bg-indigo-950 saturate-40 ">
                     <div className="w-10/12">
                         <h1 className="text-blue-400 font-semibold tracking-wide">Punto Stock</h1>
                         <h2 className="text-white text-5xl font-semibold my-2">Tu negocio, en orden <span className="block">y a la vista</span></h2>
                         <p className="text-gray-400">Cargá mercadería, registrá ventas y sabé cuánta plata hay en caja, en efectivo y en digital, sin papeles ni planillas.</p>
                     </div>
                 </section>
-                <section className="w-1/2 h-full flex flex-col items-center justify-center bg-gray-100">
+                <section className="md:w-1/2 w-full h-full flex flex-col items-center justify-center bg-gray-100">
                     <h3 className="font-semibold text-3xl tracking-wider">Iniciar sesión</h3>
                     <form onSubmit={handleSubmit} className='m-5 p-5 w-2/3'>
                         <div className='flex flex-col gap-2 my-3'>

@@ -7,7 +7,7 @@ export function ProductForm(){
     const { handleSubmit, action, setAction, cart, saleCart, deleteFromCart, total } = useHandleForm()
 
     const isEntry = action === ActionType.ENTRY
-    const handleSelector = (value: string)=>{ setAction(value) }
+    const handleSelector = (value: string)=>()=>{ setAction(value) }
 
     // input id's
     const firstInput = useId()
@@ -20,14 +20,14 @@ export function ProductForm(){
         <section className="flex my-2">
             <form className="w-full box-border max-w-full" onSubmit={(event)=>handleSubmit(event, action)}>
                 <div className="grid grid-cols-2 gap-4 my-2">
-                    <div onClick={()=>handleSelector(ActionType.ENTRY)} className={`${ isEntry && 'border-2 border-green-500'} bg-white p-4 rounded-2xl `}>
+                    <div onClick={handleSelector(ActionType.ENTRY)} className={`${ isEntry && 'border-2 border-green-500'} bg-white p-4 rounded-2xl `}>
                         <div className="rounded-lg bg-green-200 p-3 w-fit">
                             <IconLoad />
                         </div>
                         <p className="text-2xl font-semibold my-2">Entrada de producto</p>
                         <p className="text-sm text-gray-600">Cargá un producto nuevo.</p>
                     </div>
-                    <div onClick={()=>handleSelector(ActionType.SELL)} className={`${ !isEntry && 'border-2 border-blue-500'} bg-white p-4 rounded-2xl `}>
+                    <div onClick={handleSelector(ActionType.SELL)} className={`${ !isEntry && 'border-2 border-blue-500'} bg-white p-4 rounded-2xl `}>
                         <div className="rounded-lg bg-blue-200 p-3 w-fit">
                             <IconCart />
                         </div>
@@ -36,9 +36,9 @@ export function ProductForm(){
                     </div>
                 </div>
 
-                <div className='flex'>
-                    <div className={`${isEntry ? 'w-full' : 'w-1/2'} flex flex-col bg-white border border-gray-300 rounded-2xl p-3 gap-4`}>
-                        <div className={`flex justify-between ${isEntry ? '' : 'flex-col gap-4' }`}>
+                <div className='flex flex-col'>
+                    <div className={`w-full flex flex-col bg-white border border-gray-300 rounded-2xl p-3 gap-4`}>
+                        <div className={`flex justify-between gap-4 flex-col ${isEntry ? 'md:flex-row' : '' }`}>
                             <div className='flex flex-col'>
                                 <label className="text-sm font-semibold" htmlFor={firstInput}>Nombre:</label>
                                 <input className="border border-gray-300 rounded-2xl p-2" required type="text" name="name" id={firstInput} placeholder="ex: lapicera" />
@@ -89,8 +89,8 @@ export function ProductForm(){
 
                     {!isEntry && (
                         <>
-                            <div className='w-1/2 flex flex-col bg-white border border-gray-300 rounded-2xl p-3 gap-4'>
-                                {cart.length === 0 && <p>No hay productos aun</p>}
+                            <div className='w-full min-h-40 flex flex-col bg-white border border-gray-300 rounded-2xl p-3 gap-4'>
+                                {cart.length === 0 && <p className="text-center mt-10">No hay productos aun</p>}
                                 {cart.map((product)=>(
                                     <div key={product.code} className="text-center pb-2 border-b border-slate-300">
                                         <p className="flex items-center justify-around">{product.name} · ${product.price} · {product.quantity} unidad/es 

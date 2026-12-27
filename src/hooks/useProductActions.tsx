@@ -36,7 +36,7 @@ export function useProductActions(){
     const dispatch = useAppDispatch()
     const { addNewMove } = useRecordActions()    
 
-    const handleDelete = async (code: Code)=>{
+    const handleDelete = (code: Code) => async () =>{
         if (!user) throw new Error("Usuario no autenticado");
 
         const response = confirm('¿Seguro quieres eliminar el producto?')
@@ -49,13 +49,13 @@ export function useProductActions(){
         dispatch(deleteProduct(code))
         addNewMove({ Move: formatMove({ infoProduct: productFound, action: ActionType.DELETE, date: formatDate() })})
     }
-    const handleSumStock = async (code: Code)=>{
+    const handleSumStock = (code: Code) => async () =>{
         if (!user) throw new Error("Usuario no autenticado");
 
         await adjustUserProductStock(user.uid, code, 1)
         dispatch(sumStock(code))
     }
-    const handleSubStock = async (code: Code)=>{
+    const handleSubStock = (code: Code) => async () =>{
         if (!user) throw new Error("Usuario no autenticado");
 
         const productFound = listOfProducts.find((product) => product.code === code)
@@ -65,7 +65,7 @@ export function useProductActions(){
         await adjustUserProductStock(user?.uid, code, -1)
         dispatch(subStock(code))
     } 
-    const handleAddProduct = async (product: Product)=>{
+    const handleAddProduct = async (product: Product) =>{
         if (!user) throw new Error("Usuario no autenticado");
 
         const productFound = listOfProducts.find((pro) => pro.code === product.code || pro.name === product.name)
@@ -75,7 +75,7 @@ export function useProductActions(){
         dispatch(addProduct(product))
         addNewMove({ Move: formatMove({ infoProduct: product, action: ActionType.ENTRY, date: formatDate() })})
     }
-    const handleSellProduct = async (product: Product)=>{
+    const handleSellProduct = async (product: Product) =>{
         if (!user) throw new Error("Usuario no autenticado");
 
         const productFound = listOfProducts.find((pro)=> pro.code === product.code || pro.name === product.name)
@@ -89,6 +89,10 @@ export function useProductActions(){
         dispatch(sellProduct(product))
         addNewMove({ Move: formatMove({ infoProduct: product, action: ActionType.SELL, date: formatDate() })})
     }
+    const copyCode = (code: Code) => () => {
+        navigator.clipboard.writeText(code)
+        toast.success('Codigo copiado con exito!')
+    }
     
-    return { handleDelete, listOfProducts, handleSumStock, handleSubStock, handleAddProduct, handleSellProduct }
+    return { handleDelete, listOfProducts, handleSumStock, handleSubStock, handleAddProduct, handleSellProduct, copyCode }
 }
