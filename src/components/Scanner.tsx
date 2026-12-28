@@ -1,7 +1,9 @@
 import { useEffect, useRef } from "react";
 import { BarcodeDetector } from "barcode-detector/ponyfill";
+import { useScannUtils } from "../hooks/useScannerUtils";
 
-export function Scanner({ setScan, onScan }: { setScan: (prev: boolean)=>void, onScan: (codeValue: string) => void }) {
+export function Scanner() {
+    const { setScan, fetchProductsByCode, } = useScannUtils()
     const videoRef = useRef<HTMLVideoElement>(null);
 
     useEffect(() => {
@@ -16,7 +18,7 @@ export function Scanner({ setScan, onScan }: { setScan: (prev: boolean)=>void, o
         try {
             const [result] = await detector.detect(videoRef.current!);
             if (cancelled) return;
-            if (result) return onScan(result.rawValue); 
+            if (result) return fetchProductsByCode(result.rawValue); 
         } catch {
             // fotograma no disponible, se reintenta
         }
@@ -40,15 +42,20 @@ export function Scanner({ setScan, onScan }: { setScan: (prev: boolean)=>void, o
         clearTimeout(timer);
         stream?.getTracks().forEach((t) => t.stop());
         };
-    }, [onScan]);
+    }, [fetchProductsByCode]);
 
     return(
         <>
-            <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
-                <video ref={videoRef} playsInline muted />
-                <button 
-                    type="button" 
-                    className="bg-red-600 text-white p-2 rounded-2xl" 
+            <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-[min(92vw,640px)] flex flex-col items-center gap-3">
+                <video
+                    ref={videoRef}
+                    playsInline
+                    muted
+                    className="w-full max-h-[75vh] rounded-2xl object-cover bg-black"
+                />
+                <button
+                    type="button"
+                    className="bg-red-600 text-white px-4 py-2 rounded-2xl"
                     onClick={() => setScan(false)}
                 >
                     Cerrar scanner

@@ -1,59 +1,16 @@
-import { useCallback, useId, useRef, useState } from "react"
+import { useId } from "react"
 import { IconLoad, IconCart, IconDelete } from "../assets/svg.tsx"
 import { useHandleForm } from "../hooks/useHandleForm.tsx"
 import { ActionType } from "../types.ts"
 import { Scanner } from "./Scanner.tsx"
-
-const FUENTES = [
-  { nombre: "Open Food Facts", url: "https://world.openfoodfacts.org" },
-  { nombre: "Open Products Facts", url: "https://world.openproductsfacts.org" },
-]
+import { useScannUtils } from "../hooks/useScannerUtils.tsx"
 
 export function ProductForm(){
     const { handleSubmit, action, setAction, cart, saleCart, deleteFromCart, total } = useHandleForm()
+    const { scan, setScan, inputRef, nameRef } = useScannUtils()
     
     const isEntry = action === ActionType.ENTRY
     const handleSelector = (value: string)=>()=>{ setAction(value) }
-    
-    const [scan, setScan] = useState<boolean>(false)
-    const inputRef = useRef<HTMLInputElement>(null);
-    const nameRef = useRef<HTMLInputElement>(null);
-
-    const setValueCodeInput = (code: string)=>{
-        const input = inputRef.current
-        if (!input) return
-
-        input.value = code
-    }
-    const setValueNameInput = (name: string)=>{
-        const nameInput = nameRef.current
-        if (!nameInput) return
-
-        nameInput.value = name
-    }
-
-    const buscar = useCallback((code: string) => {
-        setScan(false)
-        setValueCodeInput(code)
-
-        const codeValue = inputRef.current?.value
-        if (!codeValue) return
-        
-        for (const fuente of FUENTES) {
-            fetch(`${fuente.url}/api/v3/product/${encodeURIComponent(codeValue)}`)
-            .then((res)=>{
-                if (res.status === 404) return null
-                if (!res.ok) return alert("Error en el fetch")
-
-                return res.json()
-            })
-            .then((data)=>{
-                if (!data?.product) return
-                setValueNameInput(data.product.product_name_es || data.product.product_name || "")
-            })
-            .catch((err)=>( console.error('Error', err) ))
-        }
-    }, [])
 
     // input id's
     const firstInput = useId()
@@ -165,7 +122,7 @@ export function ProductForm(){
                 </div>
             </form>
             {scan && (
-                <Scanner setScan={setScan} onScan={buscar} />
+                <Scanner />
             )}
         </section>
     )
