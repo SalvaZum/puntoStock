@@ -7,7 +7,7 @@ import { useScannUtils } from "../hooks/useScannerUtils.tsx"
 
 export function ProductForm(){
     const { handleSubmit, action, setAction, cart, saleCart, deleteFromCart, total } = useHandleForm()
-    const { scan, setScan, inputRef, nameRef } = useScannUtils()
+    const { scan, setScan, fetchProductsByCode, inputRef, nameRef } = useScannUtils()
     
     const isEntry = action === ActionType.ENTRY
     const handleSelector = (value: string)=>()=>{ setAction(value) }
@@ -122,7 +122,7 @@ export function ProductForm(){
                 </div>
             </form>
             {scan && (
-                <Scanner />
+                <Scanner setScan={setScan} onScan={fetchProductsByCode} />
             )}
         </section>
     )

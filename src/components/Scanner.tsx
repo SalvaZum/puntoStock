@@ -1,9 +1,7 @@
 import { useEffect, useRef } from "react";
 import { BarcodeDetector } from "barcode-detector/ponyfill";
-import { useScannUtils } from "../hooks/useScannerUtils";
 
-export function Scanner() {
-    const { setScan, fetchProductsByCode, } = useScannUtils()
+export function Scanner({ setScan, onScan }: { setScan: (prev: boolean)=>void, onScan: (codeValue: string) => void }) {
     const videoRef = useRef<HTMLVideoElement>(null);
 
     useEffect(() => {
@@ -18,7 +16,7 @@ export function Scanner() {
         try {
             const [result] = await detector.detect(videoRef.current!);
             if (cancelled) return;
-            if (result) return fetchProductsByCode(result.rawValue); 
+            if (result) return onScan(result.rawValue); 
         } catch {
             // fotograma no disponible, se reintenta
         }
@@ -42,7 +40,7 @@ export function Scanner() {
         clearTimeout(timer);
         stream?.getTracks().forEach((t) => t.stop());
         };
-    }, [fetchProductsByCode]);
+    }, [onScan]);
 
     return(
         <>
