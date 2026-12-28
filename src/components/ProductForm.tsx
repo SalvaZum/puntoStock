@@ -1,13 +1,59 @@
-import { useId } from "react"
+import { useCallback, useId, useRef, useState } from "react"
 import { IconLoad, IconCart, IconDelete } from "../assets/svg.tsx"
 import { useHandleForm } from "../hooks/useHandleForm.tsx"
 import { ActionType } from "../types.ts"
+import { Scanner } from "./Scanner.tsx"
+
+const FUENTES = [
+  { nombre: "Open Food Facts", url: "https://world.openfoodfacts.org" },
+  { nombre: "Open Products Facts", url: "https://world.openproductsfacts.org" },
+]
 
 export function ProductForm(){
     const { handleSubmit, action, setAction, cart, saleCart, deleteFromCart, total } = useHandleForm()
-
+    
     const isEntry = action === ActionType.ENTRY
     const handleSelector = (value: string)=>()=>{ setAction(value) }
+    
+    const [scan, setScan] = useState<boolean>(false)
+    const inputRef = useRef<HTMLInputElement>(null);
+    const nameRef = useRef<HTMLInputElement>(null);
+
+    const setValueCodeInput = (code: string)=>{
+        const input = inputRef.current
+        if (!input) return
+
+        input.value = code
+    }
+    const setValueNameInput = (name: string)=>{
+        const nameInput = nameRef.current
+        if (!nameInput) return
+
+        nameInput.value = name
+    }
+
+    const buscar = useCallback((code: string) => {
+        setScan(false)
+        setValueCodeInput(code)
+
+        const codeValue = inputRef.current?.value
+        if (!codeValue) return
+        
+        for (const fuente of FUENTES) {
+            fetch(`${fuente.url}/api/v3/product/${encodeURIComponent(codeValue)}`)
+            .then((res)=>{
+                if (res.status === 404) return null
+                if (!res.ok) return alert("Error en el fetch")
+
+                return res.json()
+            })
+            .then((data)=>{
+                if (!data?.product) return
+                setValueNameInput(data.product.product_name_es || data.product.product_name || "")
+            })
+            .catch((err)=>( console.error('Error', err) ))
+        }
+    }, [])
 
     // input id's
     const firstInput = useId()
@@ -16,7 +62,7 @@ export function ProductForm(){
     const fourthInput = useId()
     const fifthInput = useId()
 
-    return (
+    return ( 
         <section className="flex my-2">
             <form className="w-full box-border max-w-full" onSubmit={(event)=>handleSubmit(event, action)}>
                 <div className="grid grid-cols-2 gap-4 my-2">
@@ -42,13 +88,20 @@ export function ProductForm(){
                             { isEntry && (
                                 <div className='flex flex-col'>
                                     <label className="text-sm font-semibold" htmlFor={firstInput}>Nombre:</label>
-                                    <input required={isEntry ? true : false} className="border border-gray-300 rounded-2xl p-2" type="text" name="name" id={firstInput} placeholder="ex: lapicera" />
+                                    <input ref={nameRef} required={isEntry ? true : false} className="border border-gray-300 rounded-2xl p-2" type="text" name="name" id={firstInput} placeholder="ex: lapicera" />
                                 </div>
                             ) }
                             
                             <div className='flex flex-col'>
                                 <label className="text-sm font-semibold" htmlFor={secondInput}>Codigo de barra:</label>
-                                <input className="border border-gray-300 rounded-2xl p-2" required={ isEntry ? false : true } type="text" name="code" id={secondInput} placeholder="ex: 0123456789" />
+                                <input ref={inputRef} className="border border-gray-300 rounded-2xl p-2" required={ isEntry ? false : true } type="text" name="code" id={secondInput} placeholder="ex: 0123456789" />
+                                <button 
+                                    type="button" 
+                                    className="bg-blue-400 mt-2 rounded-2xl text-white"
+                                    onClick={()=>setScan(!scan)}
+                                >
+                                    Escanear
+                                </button>
                                 <p className="text-sm text-slate-800 m-1">Si lo deja vacio, se genera automaticamente</p>
                             </div>
                             { isEntry && (
@@ -111,6 +164,9 @@ export function ProductForm(){
                     )}
                 </div>
             </form>
+            {scan && (
+                <Scanner setScan={setScan} onScan={buscar} />
+            )}
         </section>
     )
 }
