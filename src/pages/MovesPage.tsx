@@ -1,6 +1,6 @@
 import { ListOfMoves } from "../components/ListMoves";
 
-export function MovesPage(){
+export default function MovesPage(){
     return(
         <>
             <ListOfMoves />

@@ -1,0 +1,54 @@
+import { IconDelete } from "../assets/svg";
+import type { Product } from "../types";
+
+export function SellCart({ cart, handleSumQuantity, handleSubQuantity, deleteFromCart, method, setMethod, saleCart, total }: { cart: Product[]; handleSumQuantity: (code: string) => () => void; handleSubQuantity: (code: string) => () => void; deleteFromCart: (code: string) => () => void; method: string; setMethod: React.Dispatch<React.SetStateAction<string>>; saleCart: () => void; total: number }) {
+    return (
+        <>
+            <div className='w-full min-h-40 flex flex-col bg-white border border-gray-300 rounded-2xl p-3 gap-4'>
+                {cart.length === 0 && <p className="text-center mt-10">No hay productos aun</p>}
+                {cart.map((product)=>(
+                    <div key={product.code} className="flex justify-between text-center pb-2 border-b border-slate-300">
+                        <p className="flex items-center justify-around">{product.name} · ${product.price}</p>
+                        <div className="flex items-center">
+                            <button
+                                type="button"
+                                className="bg-blue-200 hover:bg-blue-300 rounded-s-2xl text-blue-600 font-bold px-3 py-1.5"
+                                onClick={handleSumQuantity(product.code)}
+                            >
+                                +
+                            </button>
+                            <span className="bg-blue-200 text-lg px-2 py-1">{product.quantity}</span>
+                            <button
+                                type="button"
+                                className="bg-blue-200 hover:bg-blue-300 rounded-e-2xl text-blue-600 font-bold px-3 py-1.5"
+                                onClick={handleSubQuantity(product.code)}
+                            >
+                                -
+                            </button>
+                            <button 
+                                type="button" className="bg-red-600 rounded-xl p-2 ms-3" 
+                                onClick={deleteFromCart(product.code)}
+                            >
+                                <IconDelete />
+                            </button>
+                        </div>
+                    </div>
+                ))}
+                <div className="mt-auto flex flex-col gap-3">
+                    <select value={method} onChange={(e)=>setMethod(e.target.value)} name="method" id="method" className="w-full px-3 py-1.5 border border-gray-400 rounded-2xl">
+                        <option value="">Seleccionar metodo de pago</option>
+                        <option value="efectivo">Efectivo</option>
+                        <option value="transferencia">Transferencia</option>
+                    </select>
+                    <button 
+                        type="button"
+                        onClick={saleCart}
+                        className="py-2 text-center text-white font-semibold text-lg bg-green-600 rounded-xl tracking-wider"
+                    >
+                        Cobrar: ${total}
+                    </button>
+                </div>
+            </div>
+        </>
+    )
+}

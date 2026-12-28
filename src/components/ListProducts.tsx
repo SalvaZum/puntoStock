@@ -2,14 +2,18 @@ import { useProductActions } from "../hooks/useProductActions.tsx";
 import { useFiltersProduct } from "../hooks/useFilterProducts";
 import { usePagination } from "../hooks/usePagination.tsx";
 import type { Product } from "../types";
+import { NavigationButtons } from "./NavigationButtons.tsx";
+import { ProductsAnalitycsCard } from "./ProductsAnalitycsCard.tsx";
 
 export function ListProducts(){
     const { listOfProducts, handleDelete, handleSubStock, handleSumStock, copyCode } = useProductActions()
     const { input, sortedProduct, filterProducts, setSort } = useFiltersProduct({ listOfProducts })
-    const { objectArraySliced: products, isFirst, isLast, setCurrentPage } = usePagination<Product>({ objectArray: sortedProduct })
+    const { objectArraySliced: products, isFirst, isLast, currentPage, setCurrentPage } = usePagination<Product>({ objectArray: sortedProduct })
 
     return (
     <>
+        <ProductsAnalitycsCard products={sortedProduct} />
+
         <section className="flex flex-col gap-4 p-4 sm:p-5 my-2 bg-white border border-gray-300 rounded-2xl">
             <div className="flex flex-col md:flex-row gap-3 md:gap-5 justify-between md:items-center">
                 <div className="text-gray-700">
@@ -17,24 +21,7 @@ export function ListProducts(){
                     <p>{listOfProducts.length} productos</p>
                 </div>
 
-                <div className="flex items-center gap-2">
-                    <button
-                        className={`${isFirst ? "opacity-50 cursor-not-allowed" : "hover:bg-slate-300"} bg-slate-200 rounded-2xl text-slate-600 px-3 py-1.5`}
-                        disabled={isFirst}
-                        type="button"
-                        onClick={() => setCurrentPage((prev) => prev - 1)}
-                    >
-                        Atrás
-                    </button>
-                    <button
-                        className={`${isLast ? "opacity-50 cursor-not-allowed" : "hover:bg-slate-300"} bg-slate-200 rounded-2xl text-slate-600 px-3 py-1.5`}
-                        disabled={isLast}
-                        type="button"
-                        onClick={() => setCurrentPage((prev) => prev + 1)}
-                    >
-                        Adelante
-                    </button>
-                </div>
+                <NavigationButtons isFirst={isFirst} isLast={isLast} currentPage={currentPage} setCurrentPage={setCurrentPage} />
 
                 <input
                     onChange={filterProducts}
@@ -134,12 +121,12 @@ export function ListProducts(){
                                 Precio
                             </th>
                             <th
-                                className="w-[34%] text-gray-500 font-medium py-2.5 px-2 cursor-pointer select-none"
+                                className="w-[30%] text-gray-500 font-medium py-2.5 px-2 cursor-pointer select-none"
                                 onClick={() => setSort("STOCK")}
                             >
                                 Stock
                             </th>
-                            <th className="w-[10%] text-gray-500 font-medium py-2.5 px-2">
+                            <th className="w-[14%] text-gray-500 font-medium py-2.5 px-2">
                                 Acciones
                             </th>
                             </tr>

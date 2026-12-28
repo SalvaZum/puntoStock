@@ -9,5 +9,5 @@ export function usePagination<Type>({ objectArray }:{ objectArray: Type[] }){
     const isFirst = currentPage === 0
     const isLast = currentPage === totalPages - 1
 
-    return { objectArraySliced, isFirst, isLast, setCurrentPage }
+    return { objectArraySliced, isFirst, isLast, currentPage, setCurrentPage }
 }
