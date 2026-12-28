@@ -23,19 +23,23 @@ export function ProductForm(){
         <section className="flex my-2">
             <form className="w-full box-border max-w-full" onSubmit={(event)=>handleSubmit(event, action)}>
                 <div className="grid grid-cols-2 gap-4 my-2">
-                    <div onClick={handleSelector(ActionType.ENTRY)} className={`${ isEntry && 'border-2 border-green-500'} bg-white p-4 rounded-2xl `}>
+                    <div onClick={handleSelector(ActionType.ENTRY)} className={`${ isEntry ? 'border-2 border-green-500 bg-green-50' : 'bg-white'} flex items-center gap-3 p-4 rounded-2xl `}>
                         <div className="rounded-lg bg-green-200 p-3 w-fit">
                             <IconLoad />
                         </div>
-                        <p className="text-2xl font-semibold my-2">Entrada de producto</p>
-                        <p className="text-sm text-gray-600">Cargá un producto nuevo.</p>
+                        <div>
+                            <p className="text-2xl font-semibold">Entrada de producto</p>
+                            <p className="text-sm text-gray-600">Cargá un producto nuevo.</p>
+                        </div>
                     </div>
-                    <div onClick={handleSelector(ActionType.SELL)} className={`${ !isEntry && 'border-2 border-blue-500'} bg-white p-4 rounded-2xl `}>
+                    <div onClick={handleSelector(ActionType.SELL)} className={`${ !isEntry ? 'border-2 border-blue-500 bg-blue-50' : 'bg-white'} flex items-center gap-3 p-4 rounded-2xl `}>
                         <div className="rounded-lg bg-blue-200 p-3 w-fit">
                             <IconCart />
                         </div>
-                        <p className="text-2xl font-semibold my-2">Venta de producto</p>
-                        <p className="text-sm text-gray-600">Cobrá algún producto y descontá el stock</p>
+                        <div>
+                            <p className="text-2xl font-semibold">Venta de producto</p>
+                            <p className="text-sm text-gray-600">Cobrá algún producto y descontá el stock</p>
+                        </div>
                     </div>
                 </div>
 
@@ -54,12 +58,11 @@ export function ProductForm(){
                                 <input ref={inputRef} className="border border-gray-300 rounded-2xl p-2" required={ isEntry ? false : true } type="text" name="code" id={secondInput} placeholder="ex: 0123456789" />
                                 <button 
                                     type="button" 
-                                    className="bg-blue-400 mt-2 rounded-2xl text-white"
+                                    className="bg-blue-200 mt-2 py-1 rounded-2xl text-blue-600 font-bold"
                                     onClick={()=>setScan(!scan)}
                                 >
                                     Escanear
                                 </button>
-                                <p className="text-sm text-slate-800 m-1">Si lo deja vacio, se genera automaticamente</p>
                             </div>
                             { isEntry && (
                                 <>

@@ -18,22 +18,22 @@ export function ListProducts(){
                 </div>
 
                 <div className="flex items-center gap-2">
-                <button
-                    className={`${isFirst ? "opacity-50 cursor-not-allowed" : "hover:bg-blue-700"} bg-blue-600 rounded-2xl text-white px-3 py-1.5`}
-                    disabled={isFirst}
-                    type="button"
-                    onClick={() => setCurrentPage((prev) => prev - 1)}
-                >
-                    Atrás
-                </button>
-                <button
-                    className={`${isLast ? "opacity-50 cursor-not-allowed" : "hover:bg-blue-700"} bg-blue-600 rounded-2xl text-white px-3 py-1.5`}
-                    disabled={isLast}
-                    type="button"
-                    onClick={() => setCurrentPage((prev) => prev + 1)}
-                >
-                    Adelante
-                </button>
+                    <button
+                        className={`${isFirst ? "opacity-50 cursor-not-allowed" : "hover:bg-slate-300"} bg-slate-200 rounded-2xl text-slate-600 px-3 py-1.5`}
+                        disabled={isFirst}
+                        type="button"
+                        onClick={() => setCurrentPage((prev) => prev - 1)}
+                    >
+                        Atrás
+                    </button>
+                    <button
+                        className={`${isLast ? "opacity-50 cursor-not-allowed" : "hover:bg-slate-300"} bg-slate-200 rounded-2xl text-slate-600 px-3 py-1.5`}
+                        disabled={isLast}
+                        type="button"
+                        onClick={() => setCurrentPage((prev) => prev + 1)}
+                    >
+                        Adelante
+                    </button>
                 </div>
 
                 <input
@@ -134,12 +134,12 @@ export function ListProducts(){
                                 Precio
                             </th>
                             <th
-                                className="w-[10%] text-gray-500 font-medium py-2.5 px-2 cursor-pointer select-none"
+                                className="w-[34%] text-gray-500 font-medium py-2.5 px-2 cursor-pointer select-none"
                                 onClick={() => setSort("STOCK")}
                             >
                                 Stock
                             </th>
-                            <th className="w-[34%] text-gray-500 font-medium py-2.5 px-2">
+                            <th className="w-[10%] text-gray-500 font-medium py-2.5 px-2">
                                 Acciones
                             </th>
                             </tr>
@@ -167,25 +167,26 @@ export function ListProducts(){
                                 <td className="py-2.5 px-2 text-center whitespace-nowrap">
                                     ${item.price}
                                 </td>
-                                <td className="py-2.5 px-2 text-center whitespace-nowrap">
-                                    {item.stock}
-                                </td>
-                                <td className="py-2.5 px-2">
-                                    <div className="flex flex-wrap justify-center gap-1.5">
+                                <td className="py-2.5 px-2 *:mx-2 text-center whitespace-nowrap">
+                                    <span>
+                                        {item.stock}
+                                    </span>
                                     <button
                                         type="button"
-                                        className="bg-blue-600 hover:bg-blue-700 rounded-2xl text-white px-2.5 py-1"
+                                        className="bg-blue-200 hover:bg-blue-300 rounded-lg w-fit text-blue-600 font-bold px-2.5 py-1"
                                         onClick={handleSumStock(item.code)}
                                     >
-                                        Agregar
+                                        +
                                     </button>
                                     <button
                                         type="button"
-                                        className="bg-blue-600 hover:bg-blue-700 rounded-2xl text-white px-2.5 py-1"
+                                        className="bg-blue-200 hover:bg-blue-300 rounded-lg w-fit text-blue-600 font-bold px-2.5 py-1"
                                         onClick={handleSubStock(item.code)}
                                     >
-                                        Quitar
+                                        -
                                     </button>
+                                </td>
+                                <td className="py-2.5 px-2">
                                     <button
                                         type="button"
                                         className="bg-red-600 hover:bg-red-700 rounded-2xl text-white px-2.5 py-1"
@@ -193,7 +194,6 @@ export function ListProducts(){
                                     >
                                         Eliminar
                                     </button>
-                                    </div>
                                 </td>
                                 </tr>
                             );

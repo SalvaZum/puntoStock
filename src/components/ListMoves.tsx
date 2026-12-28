@@ -40,9 +40,7 @@ export function ListOfMoves(){
 
                     <div className="flex items-center gap-2">
                         <button
-                            className={`${
-                                isFirst ? "opacity-50 cursor-not-allowed" : "hover:bg-blue-700"
-                            } bg-blue-600 rounded-2xl text-white px-3 py-1.5`}
+                            className={`${isFirst ? "opacity-50 cursor-not-allowed" : "hover:bg-slate-300"} bg-slate-200 rounded-2xl text-slate-600 px-3 py-1.5`}
                             disabled={isFirst}
                             type="button"
                             onClick={() => setCurrentPage((prev) => prev - 1)}
@@ -50,9 +48,7 @@ export function ListOfMoves(){
                             Atrás
                         </button>
                         <button
-                            className={`${
-                                isLast ? "opacity-50 cursor-not-allowed" : "hover:bg-blue-700"
-                            } bg-blue-600 rounded-2xl text-white px-3 py-1.5`}
+                            className={`${isLast ? "opacity-50 cursor-not-allowed" : "hover:bg-slate-300"} bg-slate-200 rounded-2xl text-slate-600 px-3 py-1.5`}
                             disabled={isLast}
                             type="button"
                             onClick={() => setCurrentPage((prev) => prev + 1)}
