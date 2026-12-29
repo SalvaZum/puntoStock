@@ -56,6 +56,7 @@ export function ProductForm(){
                             method={sale.method}
                             setMethod={sale.setMethod}
                             saleCart={sale.saleCart}
+                            isSelling={sale.isSelling}
                             total={sale.total}
                         />
                     )}

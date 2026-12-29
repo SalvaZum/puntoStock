@@ -90,5 +90,5 @@ export function useHandleSaleOfProduct(){
         return cart.reduce((acum, product) => acum + product.price * (product.quantity ?? 0), 0)
     }, [cart])
 
-    return { method, setMethod, cart, addToCart, deleteFromCart, handleSumQuantity, handleSubQuantity, saleCart, total }
+    return { method, setMethod, cart, addToCart, deleteFromCart, handleSumQuantity, handleSubQuantity, saleCart, isSelling, total }
 }

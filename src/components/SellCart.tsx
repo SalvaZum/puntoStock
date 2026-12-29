@@ -1,7 +1,7 @@
 import { IconDelete } from "../assets/svg";
 import type { Product } from "../types";
 
-export function SellCart({ cart, handleSumQuantity, handleSubQuantity, deleteFromCart, method, setMethod, saleCart, total }: { cart: Product[]; handleSumQuantity: (code: string) => () => void; handleSubQuantity: (code: string) => () => void; deleteFromCart: (code: string) => () => void; method: string; setMethod: React.Dispatch<React.SetStateAction<string>>; saleCart: () => void; total: number }) {
+export function SellCart({ cart, handleSumQuantity, handleSubQuantity, deleteFromCart, method, setMethod, saleCart, isSelling, total }: { cart: Product[]; handleSumQuantity: (code: string) => () => void; handleSubQuantity: (code: string) => () => void; deleteFromCart: (code: string) => () => void; method: string; setMethod: React.Dispatch<React.SetStateAction<string>>; saleCart: () => void; isSelling: boolean, total: number }) {
     return (
         <>
             <div className='w-full min-h-40 flex flex-col bg-white border border-gray-300 rounded-2xl p-3 gap-4'>
@@ -43,9 +43,10 @@ export function SellCart({ cart, handleSumQuantity, handleSubQuantity, deleteFro
                     <button 
                         type="button"
                         onClick={saleCart}
-                        className="py-2 text-center text-white font-semibold text-lg bg-green-600 rounded-xl tracking-wider"
+                        disabled={cart.length === 0 || method === "" || isSelling}
+                        className={`${cart.length === 0 || method === "" || isSelling && 'opacity-50'} py-2 text-center text-white font-semibold text-lg bg-green-600 rounded-xl tracking-wider`}
                     >
-                        Cobrar: ${total}
+                        {isSelling ? `Cobrando: ${total}` : `Cobrar: ${total}`}
                     </button>
                 </div>
             </div>
