@@ -13,6 +13,7 @@ export function useHandleAddProduct(){
         
         const newForm = new FormData(event.target)
         const infoProduct = formatFormData({ newForm })
+        if (!infoProduct.name  || !infoProduct.code || !infoProduct.price) return toast.error('Algun campo es invalido...')
         // the product already exists?
         const productFound = listOfProducts.find((product)=> product.code === infoProduct.code)
         

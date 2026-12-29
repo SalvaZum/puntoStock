@@ -7,6 +7,7 @@ export function useFiltersProduct({ listOfProducts } : { listOfProducts: Product
 
     const filterProducts = (event: React.ChangeEvent<HTMLInputElement>)=>{
         const value = event.target.value
+        if (!value) return setInput('')
         setInput(value)
     }
 

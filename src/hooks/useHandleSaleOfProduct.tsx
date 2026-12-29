@@ -7,14 +7,24 @@ export function useHandleSaleOfProduct(){
     const { listOfProducts, handleSellProduct } = useProductActions()
     const [cart, setCart] = useState<typeof listOfProducts>([])
     const [method, setMethod] = useState<string>('')
+    const [isSelling, setIsSelling] = useState<boolean>(false)
 
     const addToCart = (code: Code)=>()=>{
         const productFound = listOfProducts.find((product) => product.code === code);
         if (!productFound) return toast.error('El producto no existe');
         if (productFound.stock <= 0) return toast.error('Stock insuficiente')
-    
-        const newCart = [...cart, {...productFound, quantity: 1}]
-        setCart(newCart)
+
+        const newCart = {...productFound, quantity: 1}
+        // check if the product is already in the cart
+        const productIndexInCart = cart.findIndex((product) => product.code === code);
+        if (productIndexInCart !== -1) {
+            const updatedCart = [...cart];
+            updatedCart[productIndexInCart].quantity = (updatedCart[productIndexInCart].quantity ?? 1) + 1;
+            return setCart(updatedCart);
+        }else{
+            setCart((prevCart) => [...prevCart, newCart]);
+        }
+
     }
     const handleSumQuantity = (code: Code)=>()=>{
         setCart((prevCart) =>
@@ -42,11 +52,13 @@ export function useHandleSaleOfProduct(){
         setCart(newCart)
     }
     const saleCart = async ()=>{
+        if (isSelling) return toast.error('Ya se esta procesando una venta...')
         if (cart.length === 0 ) return toast.error('No hay productos agregados...')
         if (!method) return toast.error('Debe seleccionar un metodo de pago...')
-
-        // 1. Acumular cantidad pedida por producto
-        const requestedByCode = new Map<string, number>();
+        
+            
+            // 1. Acumular cantidad pedida por producto
+            const requestedByCode = new Map<string, number>();
 
         for (const item of cart) {
             const quantity = item.quantity ?? 0;
@@ -64,10 +76,13 @@ export function useHandleSaleOfProduct(){
         }
         // 2. Ejecutar ventas
         for (const item of cart){
+            setIsSelling(true)
+            
             const newProduct = { ...item, method }
             await handleSellProduct(newProduct)
         }
         setCart([])
+        setIsSelling(false)
     }
     
     const total = useMemo(()=>{

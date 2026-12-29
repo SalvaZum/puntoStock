@@ -2,7 +2,7 @@ export function NavigationButtons({ isFirst, isLast, currentPage, setCurrentPage
     return (
         <div className="flex items-center gap-2">
             <button
-                className={`${isFirst ? "opacity-50 cursor-not-allowed" : "hover:bg-slate-300"} bg-slate-200 rounded-2xl text-slate-600 px-3 py-1.5`}
+                className={`${isFirst ? "opacity-50 cursor-not-allowed" : "hover:bg-slate-400"} bg-slate-300 rounded-2xl text-slate-600 px-3 py-1.5`}
                 disabled={isFirst}
                 type="button"
                 onClick={() => setCurrentPage(currentPage - 1)}
@@ -10,7 +10,7 @@ export function NavigationButtons({ isFirst, isLast, currentPage, setCurrentPage
                 Atrás
             </button>
             <button
-                className={`${isLast ? "opacity-50 cursor-not-allowed" : "hover:bg-slate-300"} bg-slate-200 rounded-2xl text-slate-600 px-3 py-1.5`}
+                className={`${isLast ? "opacity-50 cursor-not-allowed" : "hover:bg-slate-400"} bg-slate-300 rounded-2xl text-slate-600 px-3 py-1.5`}
                 disabled={isLast}
                 type="button"
                 onClick={() => setCurrentPage(currentPage + 1)}
