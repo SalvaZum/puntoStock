@@ -31,7 +31,7 @@ export function useMovesAnalitycs({ moves }:{ moves: Move[] }){
         return acumulador
     }, 0)
     
-    const moveTotal = moves.filter(item => item.actionType !== ActionType.SELL).length
+    const moveTotal = moves.filter(item => item.actionType === ActionType.SELL).length
     const moveEfectivo = moves.filter((item)=> item.method === 'efectivo').length
     const moveTransferencia = moves.filter((item)=> item.method === 'transferencia').length
 

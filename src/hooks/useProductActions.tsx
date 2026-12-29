@@ -1,7 +1,8 @@
 import { useAuth } from "../services/firebase.ts";
-import { addUserProduct, adjustUserProductStock, deleteUserProduct, getUserProducts } from "../services/productsDB.ts"
+import { addUserProduct, adjustUserProductStock, deleteUserProduct } from "../services/productsDB.ts"
 import { useAppDispatch, useAppSelector } from "../store";
-import { addProduct, addProductsFromBD, deleteProduct, sellProduct, subStock, sumStock } from "../store/productsSlice.ts"
+import { addProduct, deleteProduct, subStock, sumStock } from "../store/productsSlice.ts"
+import { fetchMoves, fetchProducts, sellCart, sessionClosed } from "../store/thunks.ts"
 import { ActionType, type Code, type Product } from '../types.ts';
 import { useEffect } from "react";
 import { formatDate } from "../utils/formatDate.ts";
@@ -9,24 +10,19 @@ import { formatMove } from "../utils/formatMove.ts";
 import { useRecordActions } from "./useRecordActions.tsx";
 import { toast } from "sonner";
 
-export function useGetProducts(){
+// Se usa UNA sola vez, en Dashboard. Carga todo al entrar y limpia al salir.
+export function useLoadUserData(){
     const { user } = useAuth()
     const dispatch = useAppDispatch()
-    
+    const uid = user?.uid
+
     useEffect(()=>{
-        if (!user) {
-            dispatch(addProductsFromBD([]))
-            return
-        }
+        if (!uid) return
+        dispatch(fetchProducts(uid)).unwrap().catch(() => toast.error('No se pudieron cargar los productos'))
+        dispatch(fetchMoves(uid)).unwrap().catch(() => toast.error('No se pudieron cargar los movimientos'))
 
-        getUserProducts(user.uid).then(res=>{
-            dispatch(addProductsFromBD(res))
-        }).catch(err => 
-            console.error(err)
-        )
-
-    }, [dispatch, user])
-    return null
+        return () => { dispatch(sessionClosed()) }
+    }, [dispatch, uid])
 }
 
 export function useProductActions(){
@@ -75,24 +71,15 @@ export function useProductActions(){
         dispatch(addProduct(product))
         addNewMove({ Move: formatMove({ infoProduct: product, action: ActionType.ENTRY, date: formatDate() })})
     }
-    const handleSellProduct = async (product: Product) =>{
+    const handleSellCart = async (cart: Product[], method: string) =>{
         if (!user) throw new Error("Usuario no autenticado");
 
-        const productFound = listOfProducts.find((pro)=> pro.code === product.code || pro.name === product.name)
-        const quantity = product.quantity ?? 0
-
-        if (!productFound)  return toast.error('El producto no existe');
-        if (productFound.stock <= 0) return toast.error('Stock insuficiente')
-        if (quantity <= 0) return toast.error('No puede vender una cantidad menor a cero.')
-        
-        await adjustUserProductStock(user.uid, product.code, -quantity)
-        dispatch(sellProduct(product))
-        addNewMove({ Move: formatMove({ infoProduct: product, action: ActionType.SELL, date: formatDate() })})
+        await dispatch(sellCart({ uid: user.uid, cart, method })).unwrap()
     }
     const copyCode = (code: Code) => () => {
         navigator.clipboard.writeText(code)
         toast.success('Codigo copiado con exito!')
     }
     
-    return { handleDelete, listOfProducts, handleSumStock, handleSubStock, handleAddProduct, handleSellProduct, copyCode }
+    return { handleDelete, listOfProducts, handleSumStock, handleSubStock, handleAddProduct, handleSellCart, copyCode }
 }

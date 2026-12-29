@@ -4,7 +4,7 @@ import type { Code } from "../types";
 import { useProductActions } from "./useProductActions";
 
 export function useHandleSaleOfProduct(){
-    const { listOfProducts, handleSellProduct } = useProductActions()
+    const { listOfProducts, handleSellCart } = useProductActions()
     const [cart, setCart] = useState<typeof listOfProducts>([])
     const [method, setMethod] = useState<string>('')
     const [isSelling, setIsSelling] = useState<boolean>(false)
@@ -55,10 +55,9 @@ export function useHandleSaleOfProduct(){
         if (isSelling) return toast.error('Ya se esta procesando una venta...')
         if (cart.length === 0 ) return toast.error('No hay productos agregados...')
         if (!method) return toast.error('Debe seleccionar un metodo de pago...')
-        
             
-            // 1. Acumular cantidad pedida por producto
-            const requestedByCode = new Map<string, number>();
+        // 1. Acumular cantidad pedida por producto
+        const requestedByCode = new Map<string, number>();
 
         for (const item of cart) {
             const quantity = item.quantity ?? 0;
@@ -74,17 +73,19 @@ export function useHandleSaleOfProduct(){
             
                 requestedByCode.set(item.code, totalRequested);
         }
-        // 2. Ejecutar ventas
-        for (const item of cart){
-            setIsSelling(true)
-            
-            const newProduct = { ...item, method }
-            await handleSellProduct(newProduct)
+        // 2. Ejecutar la venta completa
+        setIsSelling(true)
+        try {
+            await handleSellCart(cart, method)
+            setCart([])
+            toast.success('Venta registrada con exito!')
+        } catch {
+            toast.error('No se pudo registrar la venta. No se desconto nada, proba de nuevo.')
+        } finally {
+            setIsSelling(false)
         }
-        setCart([])
-        setIsSelling(false)
     }
-    
+
     const total = useMemo(()=>{
         return cart.reduce((acum, product) => acum + product.price * (product.quantity ?? 0), 0)
     }, [cart])
