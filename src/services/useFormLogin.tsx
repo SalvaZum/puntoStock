@@ -1,10 +1,13 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { loginWithEmail } from "./firebase.ts";
 import { toast } from "sonner";
+import { useState } from "react";
 
 export function useFormLogin({ shake }:{ shake: ()=>void }){
     const navigate = useNavigate()
     const from = useLocation().state?.from?.pathname || "/dashboard";
+
+    const [isLoading, setIsLoading] = useState<boolean>(false)
     // iniciar sesion
     const handleSubmit = async (event: React.SubmitEvent) => {
         event.preventDefault();
@@ -18,6 +21,7 @@ export function useFormLogin({ shake }:{ shake: ()=>void }){
             return
         }
         try {
+            setIsLoading(true)
             await loginWithEmail(email.trim(), password)
             navigate(from, { replace: true });
         }
@@ -26,7 +30,10 @@ export function useFormLogin({ shake }:{ shake: ()=>void }){
             toast.error('Error en las credenciales')
             console.error(err)
         }
+        finally{
+            setIsLoading(false)
+        }
     }
 
-    return { handleSubmit }
+    return { handleSubmit, isLoading }
 }

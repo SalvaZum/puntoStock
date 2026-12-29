@@ -44,7 +44,7 @@ export function SellCart({ cart, handleSumQuantity, handleSubQuantity, deleteFro
                         type="button"
                         onClick={saleCart}
                         disabled={cart.length === 0 || method === "" || isSelling}
-                        className={`${cart.length === 0 || method === "" || isSelling && 'opacity-50'} py-2 text-center text-white font-semibold text-lg bg-green-600 rounded-xl tracking-wider`}
+                        className={`${cart.length === 0 && method === "" && isSelling && 'opacity-50'} py-2 text-center text-white font-semibold text-lg bg-green-600 rounded-xl tracking-wider`}
                     >
                         {isSelling ? `Cobrando: ${total}` : `Cobrar: ${total}`}
                     </button>

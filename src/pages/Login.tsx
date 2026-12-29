@@ -5,7 +5,7 @@ import { Footer } from "../components/Footer.tsx";
 
 export default function Login(){
     const { scope, shake } = useLoginAnimations();
-    const { handleSubmit } = useFormLogin({ shake })
+    const { handleSubmit, isLoading } = useFormLogin({ shake })
     // input id's
     const firstId = useId()
     const secondId = useId()
@@ -32,7 +32,13 @@ export default function Login(){
                             <label className="text-sm font-semibold" htmlFor={secondId}>Password</label>
                             <input className="border border-gray-400 rounded-2xl bg-white p-2" required name='password' type="password" id={secondId} placeholder='mypassword' />
                         </div>
-                        <button type="submit" className="bg-blue-600 rounded-2xl p-3 my-2 text-white font-semibold w-full">Iniciar ➔</button>
+                        <button 
+                            type="submit" 
+                            disabled={isLoading}
+                            className={`${isLoading ? 'opacity-50 bg-blue-400' : 'bg-blue-600'} rounded-2xl p-3 my-2 text-white font-semibold w-full`}
+                        >
+                            { isLoading ? 'Iniciando...' : 'Iniciar ➔' }
+                        </button>
                     </form>
                 </section>
             </main>

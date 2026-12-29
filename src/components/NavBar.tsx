@@ -5,7 +5,10 @@ export function NavBar(){
     return(
         <nav className="flex flex-col md:flex-row bg-blue-950 saturate-40 px-3 py-4">
             <div className="flex gap-3 items-center justify-center md:justify-baseline mb-5 md:mb-0">
-                <h1 className="text-lg font-semibold text-white">Punto Stock</h1>
+                <div className="flex gap-2 items-center justify-center md:justify-baseline" >
+                    <img src="/puntoStockLogo.svg" alt="logo" className="w-10 h-10"/>
+                    <h1 className="text-lg font-semibold text-white">Punto Stock</h1>
+                </div>
                 <button className="block md:hidden border border-red-300 rounded-2xl px-3 text-red-300 hover:bg-red-300 hover:text-red-600 " type="button" onClick={async()=>await logout()}>Salir ➔</button>
             </div>
             <div className="mx-auto">

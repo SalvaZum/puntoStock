@@ -15,7 +15,7 @@ export function EntryProductForm({ isEntry, nameRef, inputRef, scan, setScan }: 
                         <input ref={nameRef} required className="border border-gray-300 rounded-2xl p-2" type="text" name="name" id={firstInput} placeholder="ex: lapicera" />
                     </div>
 
-                    <div className="flex items-end gap-2">
+                    <div className="flex flex-col md:flex-row items-end gap-2">
                         <div className='flex flex-col w-full'>
                             <label className="text-sm font-semibold" htmlFor={secondInput}>Codigo de barra:</label>
                             <input ref={inputRef} className="border border-gray-300 rounded-2xl p-2" required={ isEntry ? false : true } type="text" name="code" id={secondInput} placeholder="ex: 0123456789" />
@@ -23,7 +23,7 @@ export function EntryProductForm({ isEntry, nameRef, inputRef, scan, setScan }: 
                         
                         <button 
                             type="button" 
-                            className="bg-blue-200 px-3 py-2 h-fit rounded-2xl text-blue-600 font-bold"
+                            className="bg-blue-200 px-3 py-2 h-fit w-full md:w-fit rounded-2xl text-blue-600 font-bold"
                             onClick={()=>setScan(!scan)}
                         >
                             Escanear
