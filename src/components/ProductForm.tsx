@@ -14,8 +14,8 @@ export function ProductForm(){
     const { listOfProducts } = useProductActions()
     const { handleSubmit, action, setAction} = useHandleAddProduct()
     const sale = useHandleSaleOfProduct()
-    const { scan, setScan, fetchProductsByCode, inputRef, nameRef } = useScannUtils()
-    const { sortedProduct: productsToSell, filterProducts, input } = useFiltersProduct({ listOfProducts })
+    const { sortedProduct: productsToSell, filterProducts, input, setInput } = useFiltersProduct({ listOfProducts })
+    const { scan, setScan, fetchProductsByCode, inputRef, nameRef } = useScannUtils({ setInput })
     
     const isEntry = action === ActionType.ENTRY
     const handleSelector = (value: ActionType)=>()=>{ setAction(value) }
@@ -43,6 +43,9 @@ export function ProductForm(){
                                     filterProducts={filterProducts}
                                     productsToSell={productsToSell}
                                     addToCart={sale.addToCart}
+                                    inputRef={inputRef}
+                                    setScan={setScan}
+                                    scan={scan}
                                 />
                             )}
                     </div>

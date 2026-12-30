@@ -10,7 +10,7 @@ export function useRecordActions(){
     const dispatch = useAppDispatch()
     const listOfMoves = useAppSelector(state => state.record)
 
-    const addNewMove = async ({ Move } : { Move: Move})=>{
+    const addNewMove = async ({ Move } : { Move: Move })=>{
         if (!user) throw new Error('Usuario no autenticado')
 
         await addUserMove(Move, user.uid)

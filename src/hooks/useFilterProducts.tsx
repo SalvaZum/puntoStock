@@ -24,5 +24,5 @@ export function useFiltersProduct({ listOfProducts } : { listOfProducts: Product
         return filteredProducts
     }, [sort, filteredProducts])
 
-    return { input, sortedProduct, filterProducts, setSort }
+    return { input, setInput, sortedProduct, filterProducts, setSort }
 }

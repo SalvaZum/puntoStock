@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { IconScanner } from "../assets/svg";
 
 export function EntryProductForm({ isEntry, nameRef, inputRef, scan, setScan }: { isEntry: boolean; nameRef: React.RefObject<HTMLInputElement | null>; inputRef: React.RefObject<HTMLInputElement | null>; scan: boolean; setScan: React.Dispatch<React.SetStateAction<boolean>>}) {
     const firstInput = useId()
@@ -23,9 +24,10 @@ export function EntryProductForm({ isEntry, nameRef, inputRef, scan, setScan }: 
                         
                         <button 
                             type="button" 
-                            className="bg-blue-200 px-3 py-2 h-fit w-full md:w-fit rounded-2xl text-blue-600 font-bold"
+                            className="bg-blue-200 flex gap-2 px-3 py-2 h-fit w-full md:w-fit rounded-2xl text-blue-600 font-bold"
                             onClick={()=>setScan(!scan)}
                         >
+                            <IconScanner  />
                             Escanear
                         </button>
                     </div>

@@ -6,7 +6,7 @@ const FUENTES = [
     { nombre: "Open Products Facts", url: "https://world.openproductsfacts.org" },
 ]
 
-export function useScannUtils(){
+export function useScannUtils({ setInput }: { setInput: React.Dispatch<React.SetStateAction<string>> }) {
     const [scan, setScan] = useState<boolean>(false)
     const inputRef = useRef<HTMLInputElement>(null);
     const nameRef = useRef<HTMLInputElement>(null);
@@ -16,6 +16,7 @@ export function useScannUtils(){
         if (!input) return
 
         input.value = code
+        setInput(code)
     }
     const setValueNameInput = (name: string) => {
         const nameInput = nameRef.current;

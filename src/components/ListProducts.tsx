@@ -4,10 +4,14 @@ import { usePagination } from "../hooks/usePagination.tsx";
 import type { Product } from "../types";
 import { NavigationButtons } from "./NavigationButtons.tsx";
 import { ProductsAnalitycsCard } from "./ProductsAnalitycsCard.tsx";
+import { useScannUtils } from "../hooks/useScannerUtils.tsx";
+import { IconScanner } from "../assets/svg.tsx";
+import { Scanner } from "./Scanner.tsx";
 
 export function ListProducts(){
-    const { listOfProducts, handleDelete, handleSubStock, handleSumStock, copyCode } = useProductActions()
-    const { input, sortedProduct, filterProducts, setSort } = useFiltersProduct({ listOfProducts })
+    const { listOfProducts, handleDelete, handleSubStock, handleSumStock, copyCode } = useProductActions()    
+    const { input, setInput, sortedProduct, filterProducts, setSort } = useFiltersProduct({ listOfProducts })
+    const { scan, setScan, fetchProductsByCode, inputRef } = useScannUtils({ setInput })
     const { objectArraySliced: products, isFirst, isLast, currentPage, setCurrentPage } = usePagination<Product>({ objectArray: sortedProduct })
 
     return (
@@ -23,13 +27,24 @@ export function ListProducts(){
 
                 <NavigationButtons isFirst={isFirst} isLast={isLast} currentPage={currentPage} setCurrentPage={setCurrentPage} />
 
-                <input
-                    onChange={filterProducts}
-                    value={input}
-                    className="w-full md:w-80 px-3 py-1.5 border border-gray-400 rounded-2xl"
-                    type="text"
-                    placeholder="Busca un producto por nombre o código..."
-                />
+                <div className="flex flex-row gap-2 items-end">
+                    <input
+                        ref={inputRef}
+                        onChange={filterProducts}
+                        value={input}
+                        className="w-full px-3 py-1.5 border border-gray-400 rounded-2xl"
+                        type="text"
+                        placeholder="Busca un producto por nombre o código..."
+                    />
+                    <button 
+                        type="button" 
+                        className="bg-blue-200 flex gap-2 px-3 py-2 h-fit w-fit md:w-fit rounded-2xl text-blue-600 font-bold"
+                        onClick={()=>setScan(!scan)}
+                    >
+                        <IconScanner  />
+                        Escanear
+                    </button>
+                </div>
             </div>
 
             {sortedProduct.length === 0 ? (
@@ -191,6 +206,9 @@ export function ListProducts(){
                 </>
             )}
         </section>
+        {scan && (
+            <Scanner setScan={setScan} onScan={fetchProductsByCode} />
+        )}
     </>
     )
 }

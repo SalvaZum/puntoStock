@@ -11,7 +11,7 @@ export function NavBar(){
                 </div>
                 <button className="block md:hidden border border-red-300 rounded-2xl px-3 text-red-300 hover:bg-red-300 hover:text-red-600 " type="button" onClick={async()=>await logout()}>Salir ➔</button>
             </div>
-            <div className="mx-auto">
+            <div className="mx-auto flex items-center">
                 <NavLink 
                     to='/dashboard' 
                     className={({ isActive }) => `text-white px-4 py-1 mx-1 ${isActive ? ' bg-blue-500/60 rounded-2xl' : ''}`} 
